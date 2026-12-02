@@ -3,30 +3,48 @@
 <head>
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>zuzu</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <meta name="theme-color" content="#090205" />
+  <meta name="theme-color" content="#07050a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content=zuzu" />
+  <meta name="apple-mobile-web-app-title" content="zuzu" />
   <link rel="apple-touch-icon" href="imagini/fundal_mobil.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
 
   <style>
+    :root {
+      --bg-void: #060408;
+      --bg-obsidian: #0f0911;
+      --bg-plum: #1b0e1a;
+      --accent-champagne: #f3d6c6;
+      --accent-rose: #e6a4bd;
+      --accent-blush: #fff2f6;
+      --accent-berry: #8a3556;
+      --text-main: #f7f1f3;
+      --text-soft: rgba(238, 222, 228, 0.72);
+      --border-subtle: rgba(243, 214, 224, 0.14);
+      --border-bright: rgba(248, 226, 234, 0.34);
+      --glass-surface: linear-gradient(145deg, rgba(255, 240, 245, 0.065) 0%, rgba(18, 10, 18, 0.62) 48%, rgba(7, 4, 8, 0.84) 100%);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-deep: 0 32px 88px rgba(0, 0, 0, 0.88);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: "Lora", Georgia, serif;
-      color: #f3e9ec;
+      color: var(--text-main);
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
@@ -34,47 +52,131 @@
       justify-content: center;
       padding: 24px 16px;
       overflow: hidden;
-      background-color: #000;
+      background-color: var(--bg-void);
+    }
+
+    /* Parallax Background Layer */
+    #bg-layer {
+      position: fixed;
+      inset: -24px;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at center, rgba(12, 3, 7, 0.35) 0%, rgba(0, 0, 0, 0.84) 100%),
+        radial-gradient(circle at 50% 45%, rgba(16, 9, 17, 0.32) 0%, rgba(4, 2, 5, 0.86) 100%),
         url("imagini/fundal_pc.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      background-attachment: fixed;
+      transform: translate3d(0, 0, 0) scale(1.03);
+      will-change: transform;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 22% 18%, rgba(215, 135, 168, 0.1) 0%, transparent 52%),
+        radial-gradient(ellipse at 80% 82%, rgba(145, 92, 138, 0.1) 0%, transparent 55%);
+      animation: ambientBreathe 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientBreathe {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
     }
 
     @media (max-width: 768px) {
       body {
-        background-image:
-          radial-gradient(circle at center, rgba(12, 3, 7, 0.35) 0%, rgba(0, 0, 0, 0.84) 100%),
-          url("imagini/fundal_mobil.jpg");
-        background-attachment: scroll;
         padding: 18px 14px;
+      }
+      #bg-layer {
+        inset: -16px;
+        background-image:
+          radial-gradient(circle at 50% 45%, rgba(16, 9, 17, 0.36) 0%, rgba(4, 2, 5, 0.88) 100%),
+          url("imagini/fundal_mobil.jpg");
       }
     }
 
+    /* ===== SHOOTING STARS ON MAIN SCREEN ===== */
+    #shooting-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 140px;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(255, 246, 250, 0.92), rgba(243, 214, 198, 0.35), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px rgba(255, 232, 242, 0.75));
+      opacity: 0;
+      transform-origin: left center;
+      animation: shootAcross var(--dur, 1.35s) cubic-bezier(0.16, 0.62, 0.35, 1) forwards;
+    }
+
+    .shooting-star::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px 2px rgba(255, 236, 244, 0.9);
+    }
+
+    @keyframes shootAcross {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--ang, 26deg)) translateX(0) scaleX(0.4);
+      }
+      14% {
+        opacity: 0.95;
+        transform: rotate(var(--ang, 26deg)) translateX(65px) scaleX(1);
+      }
+      80% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(var(--ang, 26deg)) translateX(460px) scaleX(0.75);
+      }
+    }
+
+    /* ===== INTRO SCREEN ===== */
     #intro-screen {
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: radial-gradient(ellipse at 52% 40%, #1c050e 0%, #090205 46%, #000000 100%);
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(36, 18, 32, 0.92) 0%, #0a060c 52%, #030204 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 28px;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       opacity: 1;
-      transition: opacity 0.95s ease, transform 0.95s ease;
+      transition: opacity 1s var(--ease-out-expo), transform 1.1s var(--ease-out-expo), filter 0.9s ease;
     }
 
     #intro-screen.fade-out {
       opacity: 0;
-      transform: scale(1.03);
+      transform: scale(1.035);
+      filter: blur(8px);
       pointer-events: none;
     }
 
@@ -88,8 +190,8 @@
     .intro-dot {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffe6f0 0%, #f5a6c6 45%, rgba(230, 110, 160, 0) 100%);
-      box-shadow: 0 0 12px rgba(245, 160, 195, 0.7);
+      background: radial-gradient(circle, #fff8fa 0%, #ecc0d2 48%, rgba(230, 164, 189, 0) 100%);
+      box-shadow: 0 0 12px rgba(236, 192, 210, 0.5);
       animation: driftAir ease-in-out infinite;
     }
 
@@ -99,8 +201,8 @@
         opacity: var(--base-op);
       }
       50% {
-        transform: translate(var(--dx), var(--dy)) scale(1.18);
-        opacity: calc(var(--base-op) * 0.45);
+        transform: translate(var(--dx), var(--dy)) scale(1.2);
+        opacity: calc(var(--base-op) * 0.4);
       }
     }
 
@@ -110,15 +212,27 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      animation: introEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      gap: 16px;
+      max-width: 680px;
+      animation: introEnter 1.3s var(--ease-out-expo) forwards;
+    }
+
+    .intro-content::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 170px;
+      background: radial-gradient(circle, rgba(218, 148, 178, 0.16) 0%, transparent 72%);
+      filter: blur(32px);
+      z-index: -1;
+      pointer-events: none;
     }
 
     @keyframes introEnter {
       from {
         opacity: 0;
-        transform: translateY(14px);
-        filter: blur(5px);
+        transform: translateY(18px);
+        filter: blur(6px);
       }
       to {
         opacity: 1;
@@ -127,114 +241,128 @@
       }
     }
 
+    .intro-ornament {
+      font-size: 0.88rem;
+      color: rgba(243, 214, 198, 0.68);
+      letter-spacing: 8px;
+      margin-bottom: -4px;
+    }
+
     .intro-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-size: clamp(2.35rem, 6.8vw, 4.65rem);
       font-weight: 500;
-      letter-spacing: 0.5px;
-      color: #fff7fa;
-      text-shadow: 0 0 28px rgba(255, 185, 212, 0.32);
-      line-height: 1.15;
+      letter-spacing: 0.4px;
+      color: #fbf6f8;
+      text-shadow: 0 4px 30px rgba(235, 190, 208, 0.22);
+      line-height: 1.14;
     }
 
     .intro-title span {
       font-style: italic;
-      color: #ffe2ee;
-      text-shadow:
-        0 0 22px rgba(255, 175, 210, 0.5),
-        0 0 46px rgba(180, 60, 105, 0.35);
+      background: linear-gradient(135deg, #fff9fb 0%, #f5d6e2 52%, #e2a2bc 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 20px rgba(215, 130, 165, 0.34));
+    }
+
+    .intro-divider {
+      width: 68px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 214, 198, 0.55), transparent);
+      margin: 2px 0;
     }
 
     .intro-subtitle {
-      font-family: "Lora", Georgia, serif;
+      font-family: "Cormorant Garamond", "Lora", Georgia, serif;
       font-style: italic;
-      font-weight: 400;
-      font-size: clamp(0.92rem, 2.2vw, 1.08rem);
-      color: rgba(235, 206, 218, 0.68);
-      letter-spacing: 0.3px;
+      font-weight: 500;
+      font-size: clamp(1.06rem, 2.4vw, 1.28rem);
+      color: rgba(238, 222, 228, 0.74);
+      letter-spacing: 0.4px;
     }
 
     .intro-hint {
       position: absolute;
-      bottom: 34px;
+      bottom: 36px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
       font-size: 0.78rem;
       font-style: italic;
-      letter-spacing: 0.8px;
-      color: rgba(235, 195, 212, 0.4);
+      letter-spacing: 1px;
+      color: rgba(238, 214, 224, 0.44);
       white-space: nowrap;
       animation: hintPulse 3.2s ease-in-out infinite;
     }
 
     @keyframes hintPulse {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.7; }
+      0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.76; transform: translateX(-50%) translateY(-2px); }
     }
 
+    /* ===== MAIN ENTRANCE ===== */
     .main-hub,
     .moon-wrapper {
       opacity: 0;
-      transition: opacity 0.9s ease 0.25s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      transition: opacity 0.95s var(--ease-out-expo) 0.2s, transform 0.95s var(--ease-out-expo) 0.2s;
     }
 
     .main-hub {
-      transform: translateY(14px);
+      transform: translateY(18px) scale(0.985);
     }
 
     body.entered .main-hub,
     body.entered .moon-wrapper {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
+    /* ===== FLOATING PARTICLES ===== */
     #particles {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 3;
     }
 
     .particle {
       position: absolute;
-      bottom: -10px;
+      bottom: -12px;
       border-radius: 50%;
-      background: rgba(255, 215, 225, 0.5);
-      box-shadow: 0 0 8px rgba(190, 70, 105, 0.65);
+      background: radial-gradient(circle, rgba(255, 242, 246, 0.82) 0%, rgba(224, 162, 186, 0.3) 65%, transparent 100%);
+      box-shadow: 0 0 10px rgba(215, 140, 170, 0.42);
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
       0% { transform: translateY(0) translateX(0); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.4; }
-      100% { transform: translateY(-105vh) translateX(22px); opacity: 0; }
+      18% { opacity: 0.68; }
+      82% { opacity: 0.35; }
+      100% { transform: translateY(-106vh) translateX(24px); opacity: 0; }
     }
 
+    /* ===== MAIN HUB ===== */
     .main-hub {
       position: relative;
       z-index: 20;
       width: 100%;
-      max-width: 480px;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 220, 232, 0.12) 0%,
-        rgba(28, 7, 15, 0.48) 38%,
-        rgba(6, 2, 4, 0.72) 100%
-      );
-      border: 1px solid rgba(255, 200, 220, 0.28);
-      border-top-color: rgba(255, 230, 240, 0.5);
-      border-left-color: rgba(255, 215, 230, 0.36);
-      border-radius: 26px;
+      max-width: 486px;
+      background: var(--glass-surface);
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-bright);
+      border-left-color: rgba(248, 226, 234, 0.24);
+      border-radius: 30px;
       padding: 24px;
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(26px) saturate(145%);
+      -webkit-backdrop-filter: blur(26px) saturate(145%);
       box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.85),
-        inset 0 1px 1px rgba(255, 240, 246, 0.35),
-        inset 0 -18px 36px rgba(130, 25, 58, 0.16);
+        var(--shadow-deep),
+        0 0 64px rgba(145, 78, 112, 0.12),
+        inset 0 1px 1px rgba(255, 248, 250, 0.28),
+        inset 0 -20px 40px rgba(28, 12, 24, 0.32);
       overflow: hidden;
     }
 
@@ -243,10 +371,10 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        125deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.04) 28%,
-        transparent 52%
+        132deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.02) 28%,
+        transparent 56%
       );
       pointer-events: none;
     }
@@ -257,71 +385,133 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 13px;
     }
 
     .hub-card {
       position: relative;
+      overflow: hidden;
       background: linear-gradient(
-        145deg,
-        rgba(255, 215, 230, 0.1) 0%,
-        rgba(26, 6, 14, 0.58) 45%,
-        rgba(8, 2, 5, 0.78) 100%
+        155deg,
+        rgba(255, 242, 246, 0.055) 0%,
+        rgba(19, 11, 19, 0.68) 52%,
+        rgba(8, 5, 9, 0.88) 100%
       );
-      border: 1px solid rgba(255, 190, 215, 0.22);
-      border-top-color: rgba(255, 225, 238, 0.42);
-      border-radius: 18px;
-      padding: 20px 14px;
-      color: #f3e9ec;
+      border: 1px solid rgba(243, 214, 224, 0.15);
+      border-top-color: rgba(248, 226, 234, 0.3);
+      border-radius: 20px;
+      padding: 22px 16px;
+      color: var(--text-main);
       font-family: inherit;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      gap: 6px;
+      gap: 10px;
       box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 235, 242, 0.25);
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        0 12px 28px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 246, 249, 0.18);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .hub-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        170px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(243, 214, 224, 0.15),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .hub-card:hover::after {
+      opacity: 1;
     }
 
     .hub-card.featured {
       grid-column: span 2;
-      padding: 22px 16px;
+      padding: 26px 18px;
+      background: linear-gradient(
+        142deg,
+        rgba(138, 53, 86, 0.26) 0%,
+        rgba(28, 14, 25, 0.76) 52%,
+        rgba(10, 6, 11, 0.9) 100%
+      );
+      border-color: rgba(243, 214, 224, 0.26);
+      border-top-color: rgba(252, 236, 242, 0.44);
     }
 
     .hub-card:hover {
       background: linear-gradient(
-        145deg,
-        rgba(255, 195, 220, 0.22) 0%,
-        rgba(96, 20, 44, 0.72) 50%,
-        rgba(28, 6, 14, 0.88) 100%
+        148deg,
+        rgba(243, 214, 224, 0.14) 0%,
+        rgba(78, 28, 50, 0.64) 52%,
+        rgba(18, 9, 17, 0.92) 100%
       );
-      border-color: rgba(255, 210, 228, 0.62);
+      border-color: rgba(248, 224, 234, 0.48);
       transform: translateY(-3px);
       box-shadow:
-        0 0 28px rgba(185, 55, 95, 0.42),
-        0 14px 32px rgba(0, 0, 0, 0.72),
-        inset 0 1px 1px rgba(255, 245, 250, 0.45);
+        0 0 30px rgba(175, 86, 122, 0.28),
+        0 18px 36px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 248, 250, 0.36);
+    }
+
+    .hub-card:active {
+      transform: translateY(-1px) scale(0.986);
     }
 
     .hub-card-icon {
-      font-size: 1.15rem;
-      color: rgba(245, 185, 208, 0.9);
-      margin-bottom: 2px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 226, 234, 0.06);
+      border: 1px solid rgba(248, 226, 234, 0.14);
+      color: var(--accent-champagne);
+      transition: transform 0.35s var(--ease-out-expo), background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .hub-card-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hub-card:hover .hub-card-icon {
+      transform: scale(1.08);
+      background: rgba(248, 226, 234, 0.13);
+      border-color: rgba(248, 226, 234, 0.34);
+      color: var(--accent-blush);
     }
 
     .hub-card-title {
       font-family: "Playfair Display", Georgia, serif;
       font-size: 1.1rem;
       font-weight: 500;
-      color: #fff6f8;
+      letter-spacing: 0.35px;
+      color: #fbf6f8;
     }
 
+    .hub-card.featured .hub-card-title {
+      font-size: 1.24rem;
+    }
+
+    /* ===== MOON WIDGET ===== */
     .moon-wrapper {
       position: fixed;
-      top: 20px;
+      top: 22px;
       right: 26px;
       z-index: 100;
       cursor: pointer;
@@ -332,23 +522,23 @@
 
     .moon-orb {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       box-shadow:
-        0 0 18px rgba(255, 245, 248, 0.45),
-        0 0 42px rgba(210, 150, 175, 0.3),
-        0 0 85px rgba(135, 30, 60, 0.28);
+        0 0 18px rgba(255, 248, 250, 0.38),
+        0 0 42px rgba(226, 184, 200, 0.24),
+        0 0 85px rgba(138, 53, 86, 0.24);
       animation: moonPulse 6s ease-in-out infinite;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s ease;
     }
 
     .moon-wrapper:hover .moon-orb {
-      transform: scale(1.09) rotate(4deg);
+      transform: scale(1.08) rotate(4deg);
       box-shadow:
-        0 0 24px rgba(255, 248, 252, 0.7),
-        0 0 56px rgba(225, 165, 190, 0.44),
-        0 0 105px rgba(160, 40, 75, 0.42);
+        0 0 26px rgba(255, 250, 252, 0.68),
+        0 0 58px rgba(235, 195, 210, 0.4),
+        0 0 105px rgba(155, 65, 100, 0.36);
     }
 
     #moon-canvas {
@@ -361,36 +551,38 @@
     @keyframes moonPulse {
       0%, 100% {
         box-shadow:
-          0 0 16px rgba(255, 245, 248, 0.4),
-          0 0 38px rgba(210, 150, 175, 0.28),
-          0 0 75px rgba(135, 30, 60, 0.24);
+          0 0 16px rgba(255, 248, 250, 0.36),
+          0 0 38px rgba(226, 184, 200, 0.22),
+          0 0 75px rgba(138, 53, 86, 0.2);
       }
       50% {
         box-shadow:
-          0 0 26px rgba(255, 248, 252, 0.65),
-          0 0 58px rgba(225, 165, 190, 0.42),
-          0 0 105px rgba(155, 38, 72, 0.4);
+          0 0 24px rgba(255, 250, 252, 0.6),
+          0 0 54px rgba(235, 195, 210, 0.36),
+          0 0 100px rgba(155, 65, 100, 0.34);
       }
     }
 
     .moon-note {
       margin-top: 12px;
-      max-width: 270px;
-      background: rgba(7, 2, 4, 0.95);
-      border: 1px solid rgba(195, 95, 122, 0.38);
-      color: #f7edf0;
+      max-width: 276px;
+      background: linear-gradient(155deg, rgba(22, 12, 20, 0.94), rgba(8, 5, 9, 0.97));
+      border: 1px solid rgba(243, 214, 224, 0.26);
+      color: #fbf5f7;
       font-family: "Playfair Display", Georgia, serif;
       font-style: italic;
-      font-size: 0.92rem;
-      line-height: 1.45;
-      padding: 12px 16px;
-      border-radius: 14px;
+      font-size: 0.93rem;
+      line-height: 1.48;
+      padding: 14px 18px;
+      border-radius: 18px;
       text-align: right;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(-6px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: translateY(-8px) scale(0.97);
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-out-expo);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -398,17 +590,19 @@
 
     .moon-note.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     .moon-phase-label {
+      display: none;
       font-family: "Lora", Georgia, serif;
       font-style: normal;
-      font-size: 0.74rem;
-      letter-spacing: 0.6px;
-      color: rgba(235, 180, 200, 0.65);
+      font-size: 0.73rem;
+      letter-spacing: 0.7px;
+      color: rgba(243, 214, 198, 0.72);
     }
 
+    /* ===== SHARED MODALS ===== */
     .modal-stage {
       position: fixed;
       inset: 0;
@@ -417,10 +611,10 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-      perspective: 1800px;
+      background: rgba(3, 2, 4, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      perspective: 2000px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -435,55 +629,62 @@
 
     .stage-close-btn {
       position: fixed;
-      top: 24px;
+      top: 22px;
       right: 26px;
       z-index: 220;
-      background: rgba(8, 3, 5, 0.86);
-      color: #f3e9ec;
-      border: 1px solid rgba(195, 95, 122, 0.35);
-      padding: 9px 18px;
-      border-radius: 22px;
+      background: rgba(16, 10, 16, 0.84);
+      color: var(--text-main);
+      border: 1px solid rgba(243, 214, 224, 0.24);
+      padding: 9px 20px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 0.84rem;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       transition: all 0.25s ease;
     }
 
     .stage-close-btn:hover {
-      background: rgba(82, 16, 34, 0.92);
-      border-color: rgba(235, 155, 178, 0.68);
+      background: rgba(84, 30, 52, 0.9);
+      border-color: rgba(248, 224, 234, 0.55);
+      transform: translateY(-1px);
     }
 
+    /* ===== BOOK COVER ===== */
     #book-cover {
       position: relative;
-      width: 350px;
+      width: 356px;
       max-width: 86vw;
-      height: 505px;
+      height: 515px;
       max-height: 78vh;
       cursor: pointer;
-      background: linear-gradient(125deg, #2d0814 0%, #120308 28%, #060203 68%, #1b050d 100%);
-      border: 1px solid rgba(195, 100, 125, 0.38);
-      border-left: 14px solid #380917;
-      border-radius: 5px 18px 18px 5px;
-      padding: 46px 34px 36px 42px;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(243, 214, 198, 0.08) 0%, transparent 55%),
+        linear-gradient(132deg, #2b0f1d 0%, #14070e 36%, #080407 72%, #1d0a14 100%);
+      border: 1px solid rgba(243, 214, 198, 0.28);
+      border-left: 16px solid #331121;
+      border-radius: 6px 20px 20px 6px;
+      padding: 48px 36px 38px 44px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
       box-shadow:
-        inset 18px 0 28px rgba(0, 0, 0, 0.72),
-        inset -2px 0 6px rgba(255, 200, 220, 0.06),
-        6px 0 0 -1px rgba(225, 205, 212, 0.12),
-        10px 0 0 -2px #070204,
-        13px 0 0 -2px rgba(225, 205, 212, 0.09),
-        16px 0 0 -3px #070204,
-        0 34px 85px rgba(0, 0, 0, 0.94);
+        inset 20px 0 32px rgba(0, 0, 0, 0.78),
+        inset -2px 0 8px rgba(243, 214, 198, 0.08),
+        5px 0 0 -1px rgba(245, 232, 236, 0.14),
+        9px 0 0 -2px #090508,
+        12px 0 0 -2px rgba(245, 232, 236, 0.1),
+        16px 0 0 -3px #090508,
+        19px 0 0 -3px rgba(245, 232, 236, 0.07),
+        0 38px 92px rgba(0, 0, 0, 0.95);
       transform-origin: left center;
-      transform: translateY(18px) scale(0.95);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.35s ease;
+      transform: translateY(20px) scale(0.94);
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.45s ease, box-shadow 0.35s ease;
     }
 
     #book-stage.active #book-cover {
@@ -491,19 +692,19 @@
     }
 
     #book-cover:hover {
-      transform: translateY(-4px) rotateY(-7deg) scale(1.015);
+      transform: translateY(-5px) rotateY(-8deg) scale(1.018);
       box-shadow:
-        inset 18px 0 28px rgba(0, 0, 0, 0.72),
-        inset -2px 0 6px rgba(255, 200, 220, 0.1),
-        8px 0 0 -1px rgba(225, 205, 212, 0.16),
-        12px 0 0 -2px #070204,
-        16px 0 0 -2px rgba(225, 205, 212, 0.11),
-        0 40px 95px rgba(0, 0, 0, 0.96),
-        0 0 38px rgba(145, 32, 64, 0.32);
+        inset 20px 0 32px rgba(0, 0, 0, 0.78),
+        inset -2px 0 8px rgba(243, 214, 198, 0.12),
+        7px 0 0 -1px rgba(245, 232, 236, 0.18),
+        11px 0 0 -2px #090508,
+        15px 0 0 -2px rgba(245, 232, 236, 0.12),
+        0 44px 100px rgba(0, 0, 0, 0.96),
+        0 0 46px rgba(145, 58, 92, 0.32);
     }
 
     #book-cover.opening {
-      transform: rotateY(-108deg) scale(1.04) !important;
+      transform: rotateY(-112deg) scale(1.04) !important;
       opacity: 0;
       pointer-events: none;
     }
@@ -512,8 +713,9 @@
       content: "";
       position: absolute;
       inset: 14px 14px 14px 20px;
-      border: 1px solid rgba(195, 100, 125, 0.22);
-      border-radius: 3px 12px 12px 3px;
+      border: 1px solid rgba(243, 214, 198, 0.22);
+      border-radius: 3px 13px 13px 3px;
+      box-shadow: inset 0 0 0 4px rgba(10, 5, 8, 0.48), inset 0 0 0 5px rgba(243, 214, 198, 0.1);
       pointer-events: none;
     }
 
@@ -524,28 +726,70 @@
       bottom: 0;
       left: 8px;
       width: 2px;
-      background: rgba(255, 185, 205, 0.1);
+      background: linear-gradient(180deg, transparent, rgba(243, 214, 198, 0.18), transparent);
       pointer-events: none;
     }
 
-    .cover-ornament { font-size: 1.1rem; color: rgba(220, 145, 168, 0.6); letter-spacing: 6px; }
+    .cover-ornament {
+      font-size: 1.15rem;
+      color: rgba(243, 214, 198, 0.75);
+      letter-spacing: 6px;
+      text-shadow: 0 0 14px rgba(215, 130, 165, 0.32);
+    }
     .cover-center { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .cover-title { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1.25; color: #fff5f8; text-shadow: 0 2px 18px rgba(190, 65, 105, 0.35); }
-    .cover-divider { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(215, 130, 155, 0.6), transparent); }
-    .cover-subtitle { font-size: 0.88rem; font-style: italic; color: rgba(235, 195, 208, 0.68); }
+    .cover-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.24;
+      color: #fcf7f9;
+      text-shadow: 0 2px 22px rgba(185, 88, 126, 0.34);
+    }
+    .cover-divider {
+      width: 74px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 214, 198, 0.65), transparent);
+    }
+    .cover-subtitle {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.06rem;
+      font-style: italic;
+      color: rgba(242, 218, 226, 0.76);
+    }
     .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .cover-author { font-size: 0.9rem; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(242, 205, 216, 0.82); }
-    .cover-hint { font-size: 0.74rem; font-style: italic; color: rgba(235, 185, 200, 0.42); }
+    .cover-author {
+      font-size: 0.9rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: rgba(243, 214, 198, 0.88);
+    }
+    .cover-hint {
+      font-size: 0.74rem;
+      font-style: italic;
+      color: rgba(238, 206, 218, 0.45);
+    }
+    .cover-bookmark-note {
+      display: none;
+      font-size: 0.74rem;
+      font-style: italic;
+      color: var(--accent-champagne);
+      background: rgba(243, 214, 198, 0.08);
+      border: 1px solid rgba(243, 214, 198, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
 
+    /* ===== OPEN BOOK ===== */
     .real-book-wrapper {
       display: none;
       flex-direction: column;
       align-items: center;
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       opacity: 0;
       transform: scale(0.94);
-      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s ease, transform 0.55s var(--ease-out-expo);
     }
 
     .real-book-wrapper.open { opacity: 1; transform: scale(1); }
@@ -553,13 +797,16 @@
     .book-hardcover {
       position: relative;
       width: 100%;
-      height: 575px;
+      height: 590px;
       max-height: 76vh;
-      padding: 10px 14px 12px 14px;
-      background: linear-gradient(180deg, #22060f 0%, #080204 48%, #1a050c 100%);
-      border: 1px solid rgba(195, 100, 125, 0.34);
-      border-radius: 14px;
-      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 210, 225, 0.1);
+      padding: 11px 15px 13px 15px;
+      background: linear-gradient(180deg, #230c17 0%, #0a0509 50%, #1a0912 100%);
+      border: 1px solid rgba(243, 214, 198, 0.24);
+      border-radius: 16px;
+      box-shadow:
+        0 38px 95px rgba(0, 0, 0, 0.96),
+        0 0 50px rgba(138, 53, 86, 0.14),
+        inset 0 1px 0 rgba(255, 244, 248, 0.12);
       display: flex;
     }
 
@@ -569,11 +816,11 @@
       left: 50%;
       transform: translateX(-50%);
       width: 18px;
-      height: 46px;
-      background: linear-gradient(180deg, #7a1634, #290611);
+      height: 48px;
+      background: linear-gradient(180deg, #8a3556 0%, #4a192d 75%, #240b15 100%);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
       z-index: 25;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
       pointer-events: none;
     }
 
@@ -582,13 +829,13 @@
       flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-radius: 6px;
+      border-radius: 7px;
       overflow: hidden;
-      background: #060203;
+      background: #070406;
       box-shadow:
-        -5px 0 0 -1px rgba(235, 210, 218, 0.09),
-        5px 0 0 -1px rgba(235, 210, 218, 0.09),
-        0 6px 22px rgba(0, 0, 0, 0.85);
+        -5px 0 0 -1px rgba(245, 230, 235, 0.1),
+        5px 0 0 -1px rgba(245, 230, 235, 0.1),
+        0 8px 26px rgba(0, 0, 0, 0.88);
     }
 
     .book-spine-shadow {
@@ -597,13 +844,13 @@
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 54px;
+      width: 62px;
       background: linear-gradient(
         90deg,
         rgba(0, 0, 0, 0) 0%,
-        rgba(0, 0, 0, 0.58) 42%,
-        rgba(0, 0, 0, 0.92) 50%,
-        rgba(0, 0, 0, 0.58) 58%,
+        rgba(0, 0, 0, 0.45) 38%,
+        rgba(0, 0, 0, 0.94) 50%,
+        rgba(0, 0, 0, 0.45) 62%,
         rgba(0, 0, 0, 0) 100%
       );
       pointer-events: none;
@@ -614,27 +861,27 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding: 34px 36px 22px 36px;
+      padding: 36px 38px 22px 38px;
       overflow: hidden;
       transition: opacity 0.24s ease, transform 0.24s ease, filter 0.24s ease;
     }
 
     .book-page.left-page {
-      background: linear-gradient(90deg, #16050b 0%, #0c0306 78%, #040102 100%);
-      border-right: 1px solid rgba(195, 100, 125, 0.1);
-      padding-right: 42px;
+      background: linear-gradient(90deg, #160911 0%, #0d050a 78%, #050204 100%);
+      border-right: 1px solid rgba(243, 214, 198, 0.1);
+      padding-right: 46px;
     }
 
     .book-page.right-page {
-      background: linear-gradient(90deg, #040102 0%, #0c0306 22%, #16050b 100%);
-      padding-left: 42px;
+      background: linear-gradient(90deg, #050204 0%, #0d050a 22%, #160911 100%);
+      padding-left: 46px;
     }
 
     .book-page::before {
       content: "";
       position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(195, 100, 125, 0.1);
+      inset: 13px;
+      border: 1px solid rgba(243, 214, 198, 0.1);
       border-radius: 3px;
       pointer-events: none;
     }
@@ -642,103 +889,233 @@
     .book-page.exit-right { opacity: 0; transform: translateX(18px); filter: blur(2px); }
     .book-page.exit-left { opacity: 0; transform: translateX(-18px); filter: blur(2px); }
 
-    .page-scroll { flex: 1; overflow-y: auto; padding-right: 8px; scroll-behavior: smooth; }
+    .page-scroll { flex: 1; overflow-y: auto; padding-right: 10px; scroll-behavior: smooth; }
     .page-scroll::-webkit-scrollbar { width: 4px; }
     .page-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 10px; }
-    .page-scroll::-webkit-scrollbar-thumb { background: rgba(135, 34, 62, 0.55); border-radius: 10px; }
+    .page-scroll::-webkit-scrollbar-thumb { background: rgba(168, 86, 118, 0.5); border-radius: 10px; }
 
     @keyframes slideFromLeft {
-      0% { opacity: 0; transform: translateX(-26px); filter: blur(3px); }
+      0% { opacity: 0; transform: translateX(-24px); filter: blur(3px); }
       100% { opacity: 1; transform: translateX(0); filter: blur(0); }
     }
 
     @keyframes slideFromRight {
-      0% { opacity: 0; transform: translateX(26px); filter: blur(3px); }
+      0% { opacity: 0; transform: translateX(24px); filter: blur(3px); }
       100% { opacity: 1; transform: translateX(0); filter: blur(0); }
     }
 
-    .slide-ltr { opacity: 0; animation: slideFromLeft 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .slide-rtl { opacity: 0; animation: slideFromRight 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .slide-ltr { opacity: 0; animation: slideFromLeft 0.6s var(--ease-out-expo) forwards; }
+    .slide-rtl { opacity: 0; animation: slideFromRight 0.6s var(--ease-out-expo) forwards; }
     .delay-1 { animation-delay: 0.04s; }
-    .delay-2 { animation-delay: 0.13s; }
-    .delay-3 { animation-delay: 0.22s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.2s; }
 
-    .page-date { font-size: 0.74rem; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(225, 155, 175, 0.58); margin-bottom: 6px; }
-    .page-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.42rem; font-weight: 600; color: #fff6f8; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(195, 100, 125, 0.18); }
-    .page-body { font-size: 0.98rem; line-height: 1.82; color: rgba(242, 232, 236, 0.88); white-space: pre-line; text-align: left; padding-bottom: 10px; }
-    .page-empty-end { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(235, 190, 205, 0.42); font-style: italic; font-size: 0.95rem; text-align: center; }
-    .page-number { margin-top: 12px; padding-top: 8px; font-size: 0.78rem; font-style: italic; color: rgba(235, 190, 205, 0.44); text-align: center; }
+    .page-date {
+      font-size: 0.74rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(243, 214, 198, 0.64);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.44rem;
+      font-weight: 600;
+      color: #fcf7f9;
+      margin-bottom: 18px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(243, 214, 198, 0.16);
+      letter-spacing: 0.2px;
+    }
+
+    .page-body {
+      font-size: 0.985rem;
+      line-height: 1.86;
+      color: rgba(246, 238, 241, 0.9);
+      white-space: pre-line;
+      text-align: left;
+      padding-bottom: 12px;
+    }
+
+    .page-body::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.35rem;
+      line-height: 0.9;
+      float: left;
+      padding-right: 8px;
+      padding-top: 4px;
+      color: var(--accent-champagne);
+      text-shadow: 0 0 14px rgba(215, 130, 165, 0.28);
+    }
+
+    .page-empty-end {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: rgba(238, 206, 218, 0.45);
+      font-style: italic;
+      font-size: 0.98rem;
+      text-align: center;
+    }
+
+    .page-number {
+      margin-top: 12px;
+      padding-top: 8px;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: rgba(238, 206, 218, 0.48);
+      text-align: center;
+    }
 
     .book-controls-bar {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(14, 8, 14, 0.72);
+      border: 1px solid rgba(243, 214, 224, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .nav-btn {
-      background: rgba(8, 3, 5, 0.86);
-      color: #f3e9ec;
-      border: 1px solid rgba(195, 95, 122, 0.34);
-      padding: 9px 20px;
-      border-radius: 22px;
+      background: rgba(20, 11, 19, 0.88);
+      color: var(--text-main);
+      border: 1px solid rgba(243, 214, 224, 0.24);
+      padding: 9px 22px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 0.85rem;
       cursor: pointer;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-      transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease, opacity 0.3s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: background 0.28s ease, border-color 0.28s ease, transform 0.22s ease, opacity 0.28s ease;
     }
 
     .nav-btn:hover:not(:disabled) {
-      background: rgba(88, 18, 38, 0.92);
-      border-color: rgba(235, 155, 178, 0.65);
+      background: rgba(88, 34, 56, 0.92);
+      border-color: rgba(248, 224, 234, 0.58);
       transform: translateY(-1px);
     }
 
-    .nav-btn:disabled { opacity: 0.26; cursor: default; }
+    .nav-btn:disabled { opacity: 0.28; cursor: default; }
 
     .spread-indicator {
       font-size: 0.84rem;
       font-style: italic;
-      color: rgba(235, 195, 208, 0.7);
-      padding: 0 6px;
+      color: rgba(242, 218, 226, 0.78);
+      padding: 0 10px;
     }
 
+    /* ===== GALLERY MODALS (CATS & LILIES) ===== */
     .gallery-card {
+      position: relative;
       width: 100%;
-      max-width: 520px;
-      background: linear-gradient(155deg, rgba(20, 5, 11, 0.94) 0%, rgba(6, 2, 4, 0.97) 100%);
-      border: 1px solid rgba(195, 95, 122, 0.34);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.92);
+      max-width: 530px;
+      background: linear-gradient(155deg, rgba(22, 11, 20, 0.95) 0%, rgba(8, 5, 9, 0.98) 100%);
+      border: 1px solid rgba(243, 214, 224, 0.24);
+      border-top-color: rgba(252, 236, 242, 0.38);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.94),
+        0 0 48px rgba(138, 53, 86, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
       text-align: center;
-      transform: scale(0.95);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.94) translateY(10px);
+      transition: transform 0.45s var(--ease-out-expo);
     }
 
-    .modal-stage.active .gallery-card { transform: scale(1); }
-    .gallery-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.55rem; font-weight: 500; color: #fff6f8; }
-    .gallery-frame { width: 100%; height: 320px; border-radius: 16px; overflow: hidden; background: #060204; border: 1px solid rgba(195, 95, 122, 0.24); display: flex; align-items: center; justify-content: center; position: relative; }
-    .gallery-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease; }
-    .gallery-frame img.loading { opacity: 0.25; }
-    .gallery-status { font-size: 0.88rem; font-style: italic; color: rgba(242, 192, 210, 0.82); min-height: 22px; }
-    .gallery-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .modal-stage.active .gallery-card { transform: scale(1) translateY(0); }
+
+    .gallery-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #fcf7f9;
+      letter-spacing: 0.3px;
+    }
+
+    .gallery-frame {
+      width: 100%;
+      height: 330px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(110deg, #0d070c 30%, #1c0f19 50%, #0d070c 70%);
+      background-size: 200% 100%;
+      animation: shimmerLoad 1.8s infinite linear;
+      border: 1px solid rgba(243, 214, 224, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7);
+    }
+
+    @keyframes shimmerLoad {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.38s ease, transform 0.5s var(--ease-out-expo);
+    }
+
+    .gallery-frame img.loading {
+      opacity: 0.18;
+      transform: scale(1.03);
+    }
+
+    .gallery-status {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(243, 214, 198, 0.86);
+      min-height: 22px;
+    }
+
+    .gallery-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pet-sparkle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.15rem;
+      color: var(--accent-champagne);
+      text-shadow: 0 0 12px rgba(230, 164, 189, 0.8);
+      animation: sparkleFloat 0.9s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -58px) scale(1.3); }
+    }
 
     /* ===== CONSTELATII FULLSCREEN ===== */
     #constellation-overlay {
       position: fixed;
       inset: 0;
       z-index: 480;
-      background: radial-gradient(ellipse at 50% 45%, #12061c 0%, #05020a 58%, #010003 100%);
+      background: radial-gradient(ellipse at 50% 45%, #11081a 0%, #050309 58%, #010003 100%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -784,59 +1161,59 @@
     }
 
     .const-mystery-btn {
-      background: rgba(58, 12, 32, 0.82) !important;
-      border-color: rgba(245, 160, 195, 0.55) !important;
-      color: #ffeaf2 !important;
+      background: rgba(64, 22, 42, 0.86) !important;
+      border-color: rgba(243, 214, 198, 0.48) !important;
+      color: #fff4f8 !important;
       font-weight: 600;
       letter-spacing: 1.5px;
-      box-shadow: 0 0 18px rgba(195, 55, 105, 0.42);
+      box-shadow: 0 0 20px rgba(185, 82, 124, 0.36);
     }
 
     .const-mystery-btn:hover {
-      background: rgba(112, 22, 56, 0.92) !important;
-      border-color: rgba(255, 205, 228, 0.85) !important;
-      box-shadow: 0 0 24px rgba(235, 95, 150, 0.6);
+      background: rgba(102, 34, 64, 0.94) !important;
+      border-color: rgba(252, 232, 240, 0.82) !important;
+      box-shadow: 0 0 26px rgba(220, 120, 162, 0.52);
     }
 
     .const-hint-box {
       position: fixed;
-      top: 72px;
+      top: 74px;
       right: 20px;
       z-index: 495;
-      width: min(320px, calc(100vw - 40px));
-      background: linear-gradient(155deg, rgba(24, 6, 16, 0.94), rgba(7, 2, 10, 0.96));
-      border: 1px solid rgba(235, 145, 185, 0.42);
-      border-radius: 18px;
-      padding: 16px 18px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.82);
+      width: min(325px, calc(100vw - 40px));
+      background: linear-gradient(155deg, rgba(24, 11, 20, 0.95), rgba(8, 4, 11, 0.98));
+      border: 1px solid rgba(243, 214, 198, 0.34);
+      border-radius: 20px;
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.84);
       display: flex;
       flex-direction: column;
       gap: 10px;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-8px);
-      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      transform: translateY(-8px) scale(0.97);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo), visibility 0.3s ease;
     }
 
     .const-hint-box.visible {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     .const-hint-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.02rem;
-      color: #ffe2ee;
+      font-size: 1.04rem;
+      color: var(--accent-champagne);
       letter-spacing: 0.4px;
     }
 
     .const-hint-text {
-      font-size: 0.85rem;
-      line-height: 1.55;
-      color: rgba(242, 225, 235, 0.86);
+      font-size: 0.86rem;
+      line-height: 1.58;
+      color: rgba(244, 232, 238, 0.88);
     }
 
     .const-hint-actions {
@@ -848,29 +1225,29 @@
     }
 
     .const-mini-btn {
-      background: rgba(78, 18, 44, 0.72);
-      color: #fff2f7;
-      border: 1px solid rgba(235, 155, 190, 0.42);
-      padding: 6px 13px;
-      border-radius: 16px;
+      background: rgba(74, 26, 48, 0.8);
+      color: #fff5f9;
+      border: 1px solid rgba(243, 214, 198, 0.36);
+      padding: 7px 14px;
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .const-mini-btn:hover {
-      background: rgba(125, 30, 68, 0.9);
-      border-color: rgba(255, 200, 225, 0.75);
+      background: rgba(114, 40, 72, 0.92);
+      border-color: rgba(252, 228, 238, 0.72);
     }
 
     .aries-reward-overlay {
       position: fixed;
       inset: 0;
       z-index: 498;
-      background: rgba(3, 1, 8, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(4, 2, 8, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -889,21 +1266,21 @@
 
     .aries-reward-card {
       width: 100%;
-      max-width: 440px;
-      background: linear-gradient(155deg, rgba(36, 9, 22, 0.94) 0%, rgba(10, 3, 12, 0.97) 100%);
-      border: 1px solid rgba(245, 165, 200, 0.48);
-      border-radius: 24px;
-      padding: 30px 26px;
+      max-width: 446px;
+      background: linear-gradient(155deg, rgba(32, 13, 24, 0.96) 0%, rgba(10, 5, 12, 0.98) 100%);
+      border: 1px solid rgba(243, 214, 198, 0.42);
+      border-radius: 26px;
+      padding: 32px 28px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       box-shadow:
-        0 0 55px rgba(195, 55, 110, 0.35),
-        0 28px 75px rgba(0, 0, 0, 0.9);
+        0 0 60px rgba(185, 82, 124, 0.3),
+        0 30px 78px rgba(0, 0, 0, 0.92);
       transform: scale(0.92);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s var(--ease-out-expo);
     }
 
     .aries-reward-overlay.visible .aries-reward-card {
@@ -912,29 +1289,29 @@
 
     .aries-badge {
       font-size: 0.74rem;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: rgba(255, 195, 220, 0.8);
+      color: var(--accent-champagne);
     }
 
     .aries-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       font-weight: 500;
-      color: #fff6fa;
-      text-shadow: 0 0 20px rgba(235, 110, 165, 0.45);
+      color: #fcf7fa;
+      text-shadow: 0 0 22px rgba(220, 125, 165, 0.42);
     }
 
     .aries-msg {
-      font-size: 0.95rem;
-      line-height: 1.75;
-      color: rgba(245, 232, 238, 0.9);
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: rgba(246, 236, 240, 0.92);
       white-space: pre-line;
     }
 
     .const-bottom-bar {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 490;
@@ -942,32 +1319,39 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      width: min(92vw, 380px);
+      width: min(92vw, 390px);
     }
 
     .const-name-input {
       width: 100%;
-      background: rgba(8, 3, 14, 0.72);
-      border: 1px solid rgba(215, 175, 245, 0.28);
-      border-radius: 20px;
-      padding: 8px 16px;
-      color: #fff6fc;
+      background: rgba(11, 6, 16, 0.78);
+      border: 1px solid rgba(235, 205, 240, 0.26);
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: #fcf7fd;
       font-family: "Playfair Display", Georgia, serif;
       font-style: italic;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       text-align: center;
       outline: none;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .const-name-input:focus {
+      border-color: rgba(248, 214, 232, 0.62);
+      box-shadow: 0 0 20px rgba(200, 120, 168, 0.24);
     }
 
     .const-hint {
       font-size: 0.75rem;
-      color: rgba(235, 215, 255, 0.48);
+      color: rgba(235, 220, 248, 0.5);
       text-align: center;
       pointer-events: none;
     }
 
-    /* ===== GALAXIE ===== */
+    /* ===== GALAXIE (SILENT) ===== */
     #galaxy-overlay {
       position: fixed;
       inset: 0;
@@ -1001,15 +1385,15 @@
       position: absolute;
       font-family: "Playfair Display", Georgia, serif;
       font-style: italic;
-      font-size: clamp(1.35rem, 3.8vw, 2.6rem);
-      color: #f9f6fb;
+      font-size: clamp(1.38rem, 3.8vw, 2.65rem);
+      color: #faf7fc;
       text-align: center;
       padding: 0 24px;
       letter-spacing: 0.6px;
       text-shadow:
         0 0 14px rgba(255, 245, 250, 0.85),
-        0 0 32px rgba(175, 195, 255, 0.55),
-        0 0 60px rgba(80, 110, 190, 0.45);
+        0 0 34px rgba(175, 195, 255, 0.58),
+        0 0 64px rgba(80, 110, 190, 0.48);
       will-change: transform, opacity, filter;
       animation: flyMessage 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
     }
@@ -1031,69 +1415,78 @@
     }
 
     .galaxy-ui-btn {
-      background: rgba(6, 8, 16, 0.68);
-      color: rgba(245, 247, 255, 0.92);
-      border: 1px solid rgba(190, 205, 235, 0.25);
-      padding: 9px 16px;
-      border-radius: 22px;
+      background: rgba(10, 11, 20, 0.74);
+      color: rgba(246, 248, 255, 0.94);
+      border: 1px solid rgba(205, 218, 242, 0.24);
+      padding: 9px 18px;
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       transition: all 0.25s ease;
     }
 
     .galaxy-ui-btn:hover,
     .galaxy-ui-btn.active {
-      background: rgba(38, 48, 82, 0.78);
-      border-color: rgba(225, 235, 255, 0.6);
+      background: rgba(44, 52, 84, 0.82);
+      border-color: rgba(235, 242, 255, 0.58);
+      transform: translateY(-1px);
     }
 
     .galaxy-hint {
       position: fixed;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 510;
       font-size: 0.78rem;
       letter-spacing: 0.9px;
-      color: rgba(220, 230, 250, 0.42);
+      color: rgba(225, 234, 252, 0.45);
       pointer-events: none;
       white-space: nowrap;
       text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
     }
 
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 820px) {
-      .main-hub { padding: 18px; max-width: 440px; }
+      .main-hub { padding: 20px; max-width: 440px; border-radius: 26px; }
       .hub-grid { gap: 12px; }
-      .hub-card { padding: 16px 10px; }
-      .moon-orb { width: 52px; height: 52px; }
+      .hub-card { padding: 18px 12px; border-radius: 18px; }
+      .hub-card.featured { padding: 22px 14px; }
+      .moon-orb { width: 54px; height: 54px; }
       .moon-wrapper { top: 14px; right: 14px; }
-      .stage-close-btn { top: 14px; right: 14px; padding: 8px 14px; font-size: 0.8rem; }
-      #book-cover { width: 295px; height: 435px; padding: 36px 24px 28px 32px; }
-      .cover-title { font-size: 1.65rem; }
+      .stage-close-btn { top: 14px; right: 14px; padding: 8px 15px; font-size: 0.8rem; }
+      #book-cover { width: 300px; height: 440px; padding: 36px 26px 28px 34px; }
+      .cover-title { font-size: 1.7rem; }
 
       .book-hardcover { height: 70vh; padding: 8px; }
       .book-spread { grid-template-columns: 1fr; }
       .book-spine-shadow, .book-ribbon, .book-page.right-page { display: none; }
-      .book-page.left-page { padding: 24px 22px 18px 24px; border-right: none; }
+      .book-page.left-page { padding: 26px 22px 18px 24px; border-right: none; }
       .page-title { font-size: 1.32rem; }
-      .page-body { font-size: 0.95rem; line-height: 1.75; }
-      .gallery-frame { height: 260px; }
+      .page-body { font-size: 0.95rem; line-height: 1.78; }
+      .gallery-card { padding: 22px; }
+      .gallery-frame { height: 265px; }
       .const-top-bar { top: 12px; left: 12px; right: 12px; }
       .const-hint-box { top: 108px; right: 12px; }
       .galaxy-controls { top: 14px; right: 14px; gap: 8px; }
-      .galaxy-ui-btn { padding: 8px 12px; font-size: 0.78rem; }
+      .galaxy-ui-btn { padding: 8px 14px; font-size: 0.78rem; }
     }
   </style>
 </head>
 <body>
 
+  <div id="bg-layer"></div>
+  <div id="shooting-stars"></div>
+
   <div id="intro-screen" onclick="enterMainSite()">
     <div id="intro-particles"></div>
     <div class="intro-content">
+      <span class="intro-ornament">✦</span>
       <h1 class="intro-title">Am facut asta pentru <span>tine</span></h1>
+      <div class="intro-divider"></div>
       <h2 class="intro-subtitle">Ceva mic, care poate insemna ceva.</h2>
     </div>
     <div class="intro-hint">Apasa oriunde pentru a continua</div>
@@ -1114,27 +1507,37 @@
   <main class="main-hub">
     <div class="hub-grid">
       <button class="hub-card featured" onclick="showBookStage()">
-        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
         <span class="hub-card-title">Carte</span>
       </button>
 
       <button class="hub-card" onclick="openGalaxy()">
-        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-28 12 12)"/></svg>
+        </span>
         <span class="hub-card-title">Galaxie</span>
       </button>
 
       <button class="hub-card" onclick="openConstellations()">
-        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="1.5"/><circle cx="11" cy="12" r="1.5"/><circle cx="18" cy="14" r="1.5"/><circle cx="19" cy="6" r="1.5"/><path d="M6.2 16.8L9.8 13.2M12.4 12.4l4.2 1.2M18.2 12.5L18.8 7.5"/></svg>
+        </span>
         <span class="hub-card-title">Constelatii</span>
       </button>
 
       <button class="hub-card" onclick="openCats()">
-        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5M16 14v.5M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+        </span>
         <span class="hub-card-title">Pisici</span>
       </button>
 
       <button class="hub-card" onclick="openLilies()">
-        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M12 13C7 13 4 9 4 4c5 0 8 3 8 9Z"/><path d="M12 13c5 0 8-4 8-9-5 0-8 3-8 9Z"/><path d="M12 13c-2-4-2-8 0-11 2 3 2 7 0 11Z"/></svg>
+        </span>
         <span class="hub-card-title">Crini</span>
       </button>
     </div>
@@ -1153,13 +1556,14 @@
       <div class="cover-bottom">
         <span class="cover-author" id="cover-author"></span>
         <span class="cover-hint">Apasa pe coperta pentru a deschide</span>
+        <span class="cover-bookmark-note" id="cover-bookmark-note"></span>
       </div>
     </div>
 
     <div class="real-book-wrapper" id="book-open">
       <div class="book-hardcover">
         <div class="book-ribbon"></div>
-        <div class="book-spread">
+        <div class="book-spread" id="book-spread">
           <div class="book-spine-shadow"></div>
 
           <section class="book-page left-page" id="left-page">
@@ -1192,7 +1596,7 @@
 
   <div id="cats-stage" class="modal-stage">
     <button class="stage-close-btn" onclick="closeCats()">Inchide</button>
-    <div class="gallery-card">
+    <div class="gallery-card" id="cat-card">
       <h2 class="gallery-title">Pisici</h2>
       <div class="gallery-frame">
         <img id="cat-img" src="" alt="Pisica" />
@@ -1266,13 +1670,15 @@
     <canvas id="galaxy-canvas"></canvas>
     <div id="galaxy-messages"></div>
     <div class="galaxy-controls">
-      <button class="galaxy-ui-btn" id="sound-toggle" onclick="toggleSpaceAudio()">Sunet: On</button>
       <button class="galaxy-ui-btn" onclick="closeGalaxy()">Inapoi</button>
     </div>
     <div class="galaxy-hint">Misca pentru directie • Tine apasat pentru warp</div>
   </div>
 
   <script>
+    /* ============================================================
+       CONTINUT
+       ============================================================ */
     const displayTotalPages = "∞";
 
     const ariesSecret = {
@@ -1364,27 +1770,106 @@ See you in the next chapter. :)`
       "Esti suficienta exact asa cum esti.",
       "Meriti lucruri frumoase.",
       "Nu esti singura.",
-      "Aici nu trebuie sa repari nimic."
+      "Aici nu trebuie sa repari nimic.",
+      "Meriti mai mult decat crezi."
     ];
 
+    /* ============================================================
+       BACKGROUND PARALLAX
+       ============================================================ */
+    const bgLayer = document.getElementById("bg-layer");
+    let bgTargetX = 0, bgTargetY = 0;
+    let bgCurrentX = 0, bgCurrentY = 0;
+
+    window.addEventListener("pointermove", (e) => {
+      const nx = (e.clientX / window.innerWidth) - 0.5;
+      const ny = (e.clientY / window.innerHeight) - 0.5;
+      bgTargetX = -nx * 22;
+      bgTargetY = -ny * 16;
+    }, { passive: true });
+
+    function updateBgParallax() {
+      bgCurrentX += (bgTargetX - bgCurrentX) * 0.05;
+      bgCurrentY += (bgTargetY - bgCurrentY) * 0.05;
+      bgLayer.style.transform = `translate3d(${bgCurrentX.toFixed(2)}px, ${bgCurrentY.toFixed(2)}px, 0) scale(1.035)`;
+      requestAnimationFrame(updateBgParallax);
+    }
+    requestAnimationFrame(updateBgParallax);
+
+    /* ============================================================
+       SHOOTING STARS ON MAIN SCREEN
+       ============================================================ */
+    const shootingStarsLayer = document.getElementById("shooting-stars");
+
+    function spawnMainShootingStar() {
+      if (
+        !introDismissed ||
+        galaxyActive ||
+        constActive ||
+        bookStageActive ||
+        catsActive ||
+        liliesActive ||
+        document.hidden
+      ) {
+        return;
+      }
+
+      const star = document.createElement("span");
+      star.className = "shooting-star";
+      const startX = Math.random() * 75 + 5;
+      const startY = Math.random() * 42 + 4;
+      const angle = 20 + Math.random() * 16;
+      const dur = (1.15 + Math.random() * 0.45).toFixed(2);
+
+      star.style.left = `${startX}%`;
+      star.style.top = `${startY}%`;
+      star.style.setProperty("--ang", `${angle}deg`);
+      star.style.setProperty("--dur", `${dur}s`);
+
+      shootingStarsLayer.appendChild(star);
+      setTimeout(() => star.remove(), parseFloat(dur) * 1000 + 100);
+    }
+
+    function scheduleShootingStars() {
+      const nextDelay = 10000 + Math.random() * 8000;
+      setTimeout(() => {
+        spawnMainShootingStar();
+        scheduleShootingStars();
+      }, nextDelay);
+    }
+
+    /* ============================================================
+       HUB CARD SPOTLIGHT EFFECT
+       ============================================================ */
+    document.querySelectorAll(".hub-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    /* ============================================================
+       INTRO & PARTICLES
+       ============================================================ */
     const introScreen = document.getElementById("intro-screen");
     const introParticles = document.getElementById("intro-particles");
     let introDismissed = false;
 
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 44; i++) {
       const dot = document.createElement("span");
       dot.className = "intro-dot";
-      const size = Math.random() * 6 + 3;
+      const size = Math.random() * 6 + 2.5;
       dot.style.width = `${size}px`;
       dot.style.height = `${size}px`;
       dot.style.left = `${Math.random() * 100}%`;
       dot.style.top = `${Math.random() * 100}%`;
-      dot.style.setProperty("--base-op", (Math.random() * 0.55 + 0.25).toFixed(2));
-      dot.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
-      dot.style.setProperty("--dy", `${-(Math.random() * 34 + 12)}px`);
+      dot.style.setProperty("--base-op", (Math.random() * 0.55 + 0.22).toFixed(2));
+      dot.style.setProperty("--dx", `${(Math.random() - 0.5) * 48}px`);
+      dot.style.setProperty("--dy", `${-(Math.random() * 36 + 12)}px`);
       dot.style.animationDuration = `${(Math.random() * 6 + 5).toFixed(1)}s`;
       dot.style.animationDelay = `${(-Math.random() * 6).toFixed(1)}s`;
-      if (size > 6.5) dot.style.filter = "blur(1.2px)";
+      if (size > 6.2) dot.style.filter = "blur(1.4px)";
       introParticles.appendChild(dot);
     }
 
@@ -1395,9 +1880,27 @@ See you in the next chapter. :)`
       document.body.classList.add("entered");
       setTimeout(() => {
         introScreen.style.display = "none";
-      }, 980);
+        spawnMainShootingStar();
+        scheduleShootingStars();
+      }, 1050);
     }
 
+    const pContainer = document.getElementById("particles");
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      const s = Math.random() * 4.5 + 2;
+      p.style.width = `${s}px`;
+      p.style.height = `${s}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${Math.random() * 11 + 10}s`;
+      p.style.animationDelay = `${Math.random() * 10}s`;
+      pContainer.appendChild(p);
+    }
+
+    /* ============================================================
+       REALISTIC MOON
+       ============================================================ */
     function getLunarPhaseInfo(date = new Date()) {
       const synodicMonth = 29.53058867;
       const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
@@ -1467,20 +1970,13 @@ See you in the next chapter. :)`
       });
 
       const craters = [
-        { x: 0.32, y: 0.34, r: 12 },
-        { x: 0.64, y: 0.56, r: 15 },
-        { x: 0.52, y: 0.26, r: 9 },
-        { x: 0.42, y: 0.72, r: 11 },
-        { x: 0.74, y: 0.40, r: 8 },
-        { x: 0.24, y: 0.55, r: 7 },
-        { x: 0.58, y: 0.76, r: 7 },
-        { x: 0.46, y: 0.48, r: 6 },
-        { x: 0.36, y: 0.62, r: 5 },
-        { x: 0.68, y: 0.68, r: 6 },
-        { x: 0.28, y: 0.24, r: 5 },
-        { x: 0.78, y: 0.54, r: 5 },
-        { x: 0.54, y: 0.38, r: 4 },
-        { x: 0.40, y: 0.22, r: 4 }
+        { x: 0.32, y: 0.34, r: 12 }, { x: 0.64, y: 0.56, r: 15 },
+        { x: 0.52, y: 0.26, r: 9 },  { x: 0.42, y: 0.72, r: 11 },
+        { x: 0.74, y: 0.40, r: 8 },  { x: 0.24, y: 0.55, r: 7 },
+        { x: 0.58, y: 0.76, r: 7 },  { x: 0.46, y: 0.48, r: 6 },
+        { x: 0.36, y: 0.62, r: 5 },  { x: 0.68, y: 0.68, r: 6 },
+        { x: 0.28, y: 0.24, r: 5 },  { x: 0.78, y: 0.54, r: 5 },
+        { x: 0.54, y: 0.38, r: 4 },  { x: 0.40, y: 0.22, r: 4 }
       ];
 
       craters.forEach((cr) => {
@@ -1539,6 +2035,15 @@ See you in the next chapter. :)`
 
     renderRealisticMoon();
 
+    document.getElementById("moon").addEventListener("click", () => {
+      document.getElementById("moon-note").classList.toggle("visible");
+    });
+
+    /* ============================================================
+       BOOK ENGINE (WITH BOOKMARK & MOBILE SWIPE)
+       ============================================================ */
+    const BOOKMARK_STORAGE_KEY = "zuzu_book_bookmark_page";
+
     document.getElementById("cover-title").textContent = bookInfo.title;
     document.getElementById("cover-subtitle").textContent = bookInfo.subtitle;
     document.getElementById("cover-author").textContent = bookInfo.author;
@@ -1548,6 +2053,8 @@ See you in the next chapter. :)`
     const bookStage = document.getElementById("book-stage");
     const bookCover = document.getElementById("book-cover");
     const bookOpen = document.getElementById("book-open");
+    const bookSpread = document.getElementById("book-spread");
+    const coverBookmarkNote = document.getElementById("cover-bookmark-note");
 
     const leftPageEl = document.getElementById("left-page");
     const rightPageEl = document.getElementById("right-page");
@@ -1565,15 +2072,42 @@ See you in the next chapter. :)`
     const prevBtn = document.getElementById("prev-btn");
     const nextBtn = document.getElementById("next-btn");
 
+    function loadSavedBookmark() {
+      try {
+        const raw = localStorage.getItem(BOOKMARK_STORAGE_KEY);
+        const parsed = parseInt(raw, 10);
+        if (!isNaN(parsed) && parsed >= 0 && parsed < pages.length) return parsed;
+      } catch {}
+      return 0;
+    }
+
+    function saveBookmark(idx) {
+      try {
+        localStorage.setItem(BOOKMARK_STORAGE_KEY, String(idx));
+      } catch {}
+    }
+
     let bookStageActive = false;
     let bookIsOpen = false;
-    let currentPage = 0;
+    let currentPage = loadSavedBookmark();
     let isTransitioning = false;
+
+    function updateCoverBookmarkBadge() {
+      const saved = loadSavedBookmark();
+      currentPage = saved;
+      if (saved > 0) {
+        coverBookmarkNote.style.display = "inline-block";
+        coverBookmarkNote.textContent = `Continua de la pagina ${saved + 1}`;
+      } else {
+        coverBookmarkNote.style.display = "none";
+      }
+    }
 
     function isSpreadMode() { return window.innerWidth > 820; }
 
     function showBookStage() {
       closeCats(); closeLilies();
+      updateCoverBookmarkBadge();
       bookStageActive = true;
       bookIsOpen = false;
       bookCover.style.display = "flex";
@@ -1600,6 +2134,7 @@ See you in the next chapter. :)`
     function backToCover() {
       if (!bookIsOpen || isTransitioning) return;
       bookIsOpen = false;
+      updateCoverBookmarkBadge();
       bookOpen.classList.remove("open");
       setTimeout(() => {
         bookOpen.style.display = "none";
@@ -1654,6 +2189,7 @@ See you in the next chapter. :)`
       let leftIdx = index;
       if (spread && leftIdx % 2 !== 0) leftIdx -= 1;
       currentPage = Math.max(0, leftIdx);
+      saveBookmark(currentPage);
 
       const enterClass = dir >= 0 ? "slide-ltr" : "slide-rtl";
       const exitClass = dir >= 0 ? "exit-right" : "exit-left";
@@ -1699,8 +2235,28 @@ See you in the next chapter. :)`
       if (next >= 0 && next < pages.length) renderPages(next, dir, false);
     }
 
-    /* ===== PISICI ===== */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    bookSpread.addEventListener("touchstart", (e) => {
+      if (!bookIsOpen || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    bookSpread.addEventListener("touchend", (e) => {
+      if (!bookIsOpen || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        changePage(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    /* ============================================================
+       PISICI
+       ============================================================ */
     const catsStage = document.getElementById("cats-stage");
+    const catCard = document.getElementById("cat-card");
     const catImg = document.getElementById("cat-img");
     const catStatus = document.getElementById("cat-status");
     let catsActive = false;
@@ -1728,6 +2284,14 @@ See you in the next chapter. :)`
         "Se preface ca nu-i pasa, dar ii place."
       ];
       catStatus.textContent = `${lines[catPets % lines.length]} (${catPets})`;
+
+      const sp = document.createElement("span");
+      sp.className = "pet-sparkle";
+      sp.textContent = "✦";
+      sp.style.left = `${38 + Math.random() * 24}%`;
+      sp.style.top = `${45 + Math.random() * 14}%`;
+      catCard.appendChild(sp);
+      setTimeout(() => sp.remove(), 920);
     }
 
     function openCats() {
@@ -1742,7 +2306,9 @@ See you in the next chapter. :)`
       catsStage.classList.remove("active");
     }
 
-    /* ===== CRINI ===== */
+    /* ============================================================
+       CRINI
+       ============================================================ */
     const liliesStage = document.getElementById("lilies-stage");
     const lilyImg = document.getElementById("lily-img");
     const lilyStatus = document.getElementById("lily-status");
@@ -1813,7 +2379,9 @@ See you in the next chapter. :)`
       liliesStage.classList.remove("active");
     }
 
-    /* ===== CONSTELATII + PUZZLE BERBECUL (ARIES) ===== */
+    /* ============================================================
+       CONSTELATII + PUZZLE ARIES
+       ============================================================ */
     const constOverlay = document.getElementById("constellation-overlay");
     const constCanvas = document.getElementById("constellation-canvas");
     const cctx = constCanvas.getContext("2d");
@@ -1984,8 +2552,8 @@ See you in the next chapter. :)`
       const pulsingHint = now < ariesPulseUntil;
 
       const bg = cctx.createRadialGradient(cw * 0.5, ch * 0.45, 0, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.8);
-      bg.addColorStop(0, "#14061f");
-      bg.addColorStop(0.55, "#06020d");
+      bg.addColorStop(0, "#140820");
+      bg.addColorStop(0.55, "#06030d");
       bg.addColorStop(1, "#010003");
       cctx.fillStyle = bg;
       cctx.fillRect(0, 0, cw, ch);
@@ -1993,7 +2561,7 @@ See you in the next chapter. :)`
       for (let i = 0; i < constBgStars.length; i++) {
         const s = constBgStars[i];
         const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(constTime * s.speed + s.phase));
-        cctx.fillStyle = `rgba(235, 220, 255, ${tw * 0.55})`;
+        cctx.fillStyle = `rgba(235, 224, 255, ${tw * 0.55})`;
         cctx.beginPath();
         cctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         cctx.fill();
@@ -2005,14 +2573,14 @@ See you in the next chapter. :)`
         const l = constLines[i];
         const special = ariesSolved && isAriesEdge(l);
 
-        cctx.strokeStyle = special ? "rgba(255, 130, 185, 0.42)" : "rgba(255, 195, 230, 0.22)";
+        cctx.strokeStyle = special ? "rgba(243, 182, 208, 0.44)" : "rgba(243, 214, 228, 0.22)";
         cctx.lineWidth = special ? 9 : 6;
         cctx.beginPath();
         cctx.moveTo(l.a.x, l.a.y);
         cctx.lineTo(l.b.x, l.b.y);
         cctx.stroke();
 
-        cctx.strokeStyle = special ? "rgba(255, 230, 242, 0.98)" : "rgba(255, 235, 248, 0.88)";
+        cctx.strokeStyle = special ? "rgba(255, 238, 246, 0.98)" : "rgba(255, 242, 250, 0.88)";
         cctx.lineWidth = special ? 2.2 : 1.6;
         cctx.beginPath();
         cctx.moveTo(l.a.x, l.a.y);
@@ -2022,7 +2590,7 @@ See you in the next chapter. :)`
 
       if (selectedNode && hoverPos && !addStarMode) {
         cctx.setLineDash([5, 6]);
-        cctx.strokeStyle = "rgba(255, 210, 238, 0.45)";
+        cctx.strokeStyle = "rgba(248, 218, 236, 0.45)";
         cctx.lineWidth = 1.2;
         cctx.beginPath();
         cctx.moveTo(selectedNode.x, selectedNode.y);
@@ -2043,14 +2611,14 @@ See you in the next chapter. :)`
         const halo = cctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloRadius);
 
         if (hintGlow || solvedGlow) {
-          halo.addColorStop(0, "rgba(255, 150, 200, 0.95)");
-          halo.addColorStop(0.45, "rgba(220, 85, 145, 0.4)");
+          halo.addColorStop(0, "rgba(248, 175, 210, 0.95)");
+          halo.addColorStop(0.45, "rgba(210, 105, 155, 0.38)");
           halo.addColorStop(1, "rgba(0, 0, 0, 0)");
         } else if (n.isAries) {
-          halo.addColorStop(0, isSel ? "rgba(255, 175, 215, 0.92)" : "rgba(255, 185, 210, 0.62)");
+          halo.addColorStop(0, isSel ? "rgba(248, 195, 222, 0.92)" : "rgba(248, 205, 218, 0.62)");
           halo.addColorStop(1, "rgba(0, 0, 0, 0)");
         } else {
-          halo.addColorStop(0, isSel ? "rgba(255, 180, 225, 0.9)" : "rgba(225, 215, 255, 0.48)");
+          halo.addColorStop(0, isSel ? "rgba(248, 195, 230, 0.9)" : "rgba(225, 220, 255, 0.48)");
           halo.addColorStop(1, "rgba(0, 0, 0, 0)");
         }
 
@@ -2059,7 +2627,7 @@ See you in the next chapter. :)`
         cctx.arc(n.x, n.y, haloRadius, 0, Math.PI * 2);
         cctx.fill();
 
-        cctx.fillStyle = n.isAries ? "#fff0f6" : "#fff8fc";
+        cctx.fillStyle = n.isAries ? "#fff4f8" : "#fff9fc";
         cctx.beginPath();
         cctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
         cctx.fill();
@@ -2131,9 +2699,9 @@ See you in the next chapter. :)`
         tg.save();
         tg.scale(cdpr, cdpr);
         tg.font = 'italic 28px "Playfair Display", Georgia, serif';
-        tg.fillStyle = "rgba(255, 240, 248, 0.9)";
+        tg.fillStyle = "rgba(255, 244, 250, 0.9)";
         tg.textAlign = "center";
-        tg.shadowColor = "rgba(215, 110, 175, 0.8)";
+        tg.shadowColor = "rgba(215, 130, 175, 0.75)";
         tg.shadowBlur = 16;
         tg.fillText(title, cw / 2, ch - 42);
         tg.restore();
@@ -2162,58 +2730,13 @@ See you in the next chapter. :)`
       cancelAnimationFrame(constAnimId);
     }
 
-    window.addEventListener("resize", () => {
-      if (bookIsOpen) renderPages(currentPage, 1, true);
-      if (galaxyActive) resizeGalaxy();
-      if (constActive) resizeConstellations();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (!introDismissed) {
-        if (e.key === "Enter" || e.key === " ") enterMainSite();
-        return;
-      }
-      if (galaxyActive) { if (e.key === "Escape") closeGalaxy(); return; }
-      if (constActive) {
-        if (e.key === "Escape") {
-          if (ariesRewardEl.classList.contains("visible")) closeAriesReward();
-          else if (constHintBox.classList.contains("visible")) toggleConstHint(false);
-          else closeConstellations();
-        }
-        return;
-      }
-      if (catsActive) { if (e.key === "Escape") closeCats(); return; }
-      if (liliesActive) { if (e.key === "Escape") closeLilies(); return; }
-      if (bookStageActive) {
-        if (e.key === "Escape") closeBookStage();
-        if (bookIsOpen && e.key === "ArrowRight") changePage(1);
-        if (bookIsOpen && e.key === "ArrowLeft") changePage(-1);
-      }
-    });
-
-    document.getElementById("moon").addEventListener("click", () => {
-      document.getElementById("moon-note").classList.toggle("visible");
-    });
-
-    const pContainer = document.getElementById("particles");
-    for (let i = 0; i < 20; i++) {
-      const p = document.createElement("span");
-      p.className = "particle";
-      const s = Math.random() * 4 + 2;
-      p.style.width = `${s}px`;
-      p.style.height = `${s}px`;
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.animationDuration = `${Math.random() * 10 + 10}s`;
-      p.style.animationDelay = `${Math.random() * 10}s`;
-      pContainer.appendChild(p);
-    }
-
-    /* ===== GALAXIE 3D REALISTA (DEEP SPACE ENGINE) ===== */
+    /* ============================================================
+       GALAXIE 3D REALISTA (SILENT ENGINE)
+       ============================================================ */
     const galaxyOverlay = document.getElementById("galaxy-overlay");
     const canvas = document.getElementById("galaxy-canvas");
     const ctx = canvas.getContext("2d");
     const msgLayer = document.getElementById("galaxy-messages");
-    const soundBtn = document.getElementById("sound-toggle");
 
     let galaxyActive = false;
     let animFrameId = null;
@@ -2242,22 +2765,21 @@ See you in the next chapter. :)`
     const nebulae = [];
     const comets = [];
 
-    // Culori spectrale reale ale stelelor (O, B, A, F, G, K, M)
     const starPalette = [
-      { r: 175, g: 205, b: 255 }, // B - albastrui
-      { r: 215, g: 230, b: 255 }, // A - alb-albastrui
-      { r: 250, g: 250, b: 255 }, // F - alb pur
-      { r: 255, g: 244, b: 228 }, // G - alb cald (ca Soarele)
-      { r: 255, g: 220, b: 185 }, // K - auriu pal
-      { r: 255, g: 196, b: 162 }  // M - portocaliu discret
+      { r: 175, g: 205, b: 255 },
+      { r: 215, g: 230, b: 255 },
+      { r: 250, g: 250, b: 255 },
+      { r: 255, g: 244, b: 228 },
+      { r: 255, g: 220, b: 185 },
+      { r: 255, g: 196, b: 162 }
     ];
 
     const nebulaColors = [
-      "rgba(58, 86, 148, 0.14)",  // praf albastru de reflexie
-      "rgba(128, 52, 82, 0.12)",  // hidrogen-alfa visiniu discret
-      "rgba(42, 92, 118, 0.11)",  // oxigen ionizat teal
-      "rgba(135, 96, 62, 0.09)",  // praf cosmic auriu
-      "rgba(72, 54, 128, 0.11)"   // indigo profund
+      "rgba(58, 86, 148, 0.14)",
+      "rgba(128, 52, 82, 0.12)",
+      "rgba(42, 92, 118, 0.11)",
+      "rgba(135, 96, 62, 0.09)",
+      "rgba(72, 54, 128, 0.11)"
     ];
 
     let milkyWaySprite = null;
@@ -2269,7 +2791,6 @@ See you in the next chapter. :)`
       c.width = 1200; c.height = 600;
       const g = c.getContext("2d");
 
-      // Norul exterior albastrui-indigo
       g.save();
       g.translate(600, 300);
       g.scale(1.25, 0.44);
@@ -2285,20 +2806,15 @@ See you in the next chapter. :)`
       g.fill();
       g.restore();
 
-      // Nori organici de praf luminos de-a lungul benzii
       for (let i = 0; i < 48; i++) {
         const t = (Math.random() - 0.5) * 2;
         const x = 600 + t * 470;
         const y = 300 + Math.sin(t * 2.4) * 26 + (Math.random() - 0.5) * 85 * (1 - Math.abs(t) * 0.4);
         const rad = 45 + Math.random() * 95;
         const cg = g.createRadialGradient(x, y, 0, x, y, rad);
-        if (Math.abs(t) < 0.35) {
-          cg.addColorStop(0, "rgba(255, 215, 172, 0.09)");
-        } else if (i % 4 === 0) {
-          cg.addColorStop(0, "rgba(165, 78, 108, 0.06)");
-        } else {
-          cg.addColorStop(0, "rgba(120, 155, 225, 0.07)");
-        }
+        if (Math.abs(t) < 0.35) cg.addColorStop(0, "rgba(255, 215, 172, 0.09)");
+        else if (i % 4 === 0) cg.addColorStop(0, "rgba(165, 78, 108, 0.06)");
+        else cg.addColorStop(0, "rgba(120, 155, 225, 0.07)");
         cg.addColorStop(1, "rgba(0, 0, 0, 0)");
         g.fillStyle = cg;
         g.beginPath();
@@ -2306,7 +2822,6 @@ See you in the next chapter. :)`
         g.fill();
       }
 
-      // Mii de stele minuscule in banda Caii Lactee
       for (let i = 0; i < 1600; i++) {
         const t = (Math.random() - 0.5) * 2;
         const spread = (Math.random() + Math.random() - 1) * 115 * (1 - Math.abs(t) * 0.45);
@@ -2321,7 +2836,6 @@ See you in the next chapter. :)`
         g.fill();
       }
 
-      // Benzi intunecate de praf cosmic (Great Rift)
       g.save();
       g.globalCompositeOperation = "destination-out";
       for (let i = 0; i < 24; i++) {
@@ -2397,13 +2911,11 @@ See you in the next chapter. :)`
       g.arc(r, r, r - 2, 0, Math.PI * 2);
       g.clip();
 
-      // Baza planetei
       const baseGrad = g.createLinearGradient(0, 0, 0, size);
       config.bands.forEach((b) => baseGrad.addColorStop(b.stop, b.col));
       g.fillStyle = baseGrad;
       g.fillRect(0, 0, size, size);
 
-      // Benzi atmosferice valurite si turbulenta subtila
       for (let i = 0; i < 36; i++) {
         const y = (i / 36) * size;
         const bh = 3 + Math.random() * 10;
@@ -2420,7 +2932,6 @@ See you in the next chapter. :)`
         g.fill();
       }
 
-      // Furtuna discreta (pentru gigante gazoase)
       if (config.storm) {
         const sx = r * 0.85, sy = r * 1.18;
         const st = g.createRadialGradient(sx, sy, 2, sx, sy, 22);
@@ -2436,7 +2947,6 @@ See you in the next chapter. :)`
         g.restore();
       }
 
-      // Iluminare 3D realista (parte luminata + umbra profunda pe spate)
       const light = g.createRadialGradient(r * 0.62, r * 0.58, r * 0.08, r, r, r * 1.15);
       light.addColorStop(0, "rgba(255, 252, 245, 0.24)");
       light.addColorStop(0.5, "rgba(0, 0, 0, 0)");
@@ -2445,7 +2955,6 @@ See you in the next chapter. :)`
       g.fillStyle = light;
       g.fillRect(0, 0, size, size);
 
-      // Umbra laterala de terminator
       const term = g.createRadialGradient(r * 1.48, r * 1.35, r * 0.15, r * 1.32, r * 1.22, r * 1.32);
       term.addColorStop(0, "rgba(1, 2, 6, 0.92)");
       term.addColorStop(0.58, "rgba(1, 2, 6, 0.55)");
@@ -2453,7 +2962,6 @@ See you in the next chapter. :)`
       g.fillStyle = term;
       g.fillRect(0, 0, size, size);
 
-      // Rim atmosferic (Fresnel scattering)
       const rim = g.createRadialGradient(r * 0.82, r * 0.82, r * 0.82, r, r, r);
       rim.addColorStop(0, "rgba(255,255,255,0)");
       rim.addColorStop(0.86, "rgba(255,255,255,0)");
@@ -2474,7 +2982,6 @@ See you in the next chapter. :)`
         spiralSprites.push(buildSpiralSprite("rgba(240, 225, 255, 0.36)", "rgba(85, 115, 185, 0.13)"));
       }
       if (planetSprites.length === 0) {
-        // 1. Stil Saturn (auriu-crem cu inele reale)
         planetSprites.push({
           img: buildPlanetSprite({
             bands: [
@@ -2488,7 +2995,6 @@ See you in the next chapter. :)`
           ringA: "rgba(222, 204, 176, 0.44)", ringB: "rgba(175, 152, 124, 0.24)",
           allowRing: true
         });
-        // 2. Stil Neptun (gigant de gheata albastru profund)
         planetSprites.push({
           img: buildPlanetSprite({
             bands: [
@@ -2501,7 +3007,6 @@ See you in the next chapter. :)`
           atmo: "rgba(115, 185, 255, 0.35)",
           ringA: null, ringB: null, allowRing: false
         });
-        // 3. Exoplaneta aramie / Marte
         planetSprites.push({
           img: buildPlanetSprite({
             bands: [
@@ -2514,7 +3019,6 @@ See you in the next chapter. :)`
           atmo: "rgba(235, 145, 115, 0.26)",
           ringA: null, ringB: null, allowRing: false
         });
-        // 4. Gigant cosmic intunecat (obsidian-argintiu)
         planetSprites.push({
           img: buildPlanetSprite({
             bands: [
@@ -2639,7 +3143,6 @@ See you in the next chapter. :)`
       ctx.globalAlpha = alpha;
       ctx.translate(sx, sy);
 
-      // Inele (jumatatea din spate)
       if (p.hasRing) {
         ctx.save();
         ctx.rotate(p.ringTilt);
@@ -2657,7 +3160,6 @@ See you in the next chapter. :)`
         ctx.restore();
       }
 
-      // Halo atmosferic subtil
       const glow = ctx.createRadialGradient(0, 0, r * 0.9, 0, 0, r * 1.38);
       glow.addColorStop(0, p.preset.atmo);
       glow.addColorStop(1, "rgba(0,0,0,0)");
@@ -2666,10 +3168,8 @@ See you in the next chapter. :)`
       ctx.arc(0, 0, r * 1.38, 0, Math.PI * 2);
       ctx.fill();
 
-      // Corpul planetei pre-randat
       ctx.drawImage(p.preset.img, -r, -r, r * 2, r * 2);
 
-      // Inele (jumatatea din fata)
       if (p.hasRing) {
         ctx.save();
         ctx.rotate(p.ringTilt);
@@ -2687,7 +3187,6 @@ See you in the next chapter. :)`
         ctx.restore();
       }
 
-      // Luna pe orbita
       if (p.hasMoon && r > 12) {
         p.moonAngle += p.moonSpeed;
         const mx = Math.cos(p.moonAngle) * r * 1.75;
@@ -2751,7 +3250,6 @@ See you in the next chapter. :)`
       offsetX += (targetOffsetX - offsetX) * 0.045;
       offsetY += (targetOffsetY - offsetY) * 0.045;
 
-      // Fundal cosmic profund, natural
       const bgGrad = ctx.createRadialGradient(
         w * 0.5 + offsetX * 0.2, h * 0.5 + offsetY * 0.2, 0,
         w * 0.5, h * 0.5, Math.max(w, h) * 0.85
@@ -2768,7 +3266,6 @@ See you in the next chapter. :)`
       const cy = h / 2 + offsetY;
       const focal = Math.min(w, h) * (0.62 - warpFactor * 0.09);
 
-      // Calea Lactee pe diagonala
       ctx.save();
       ctx.translate(w / 2 + offsetX * 0.14, h / 2 + offsetY * 0.14);
       ctx.rotate(-0.42 + Math.sin(time * 0.0006) * 0.025);
@@ -2778,7 +3275,6 @@ See you in the next chapter. :)`
       ctx.drawImage(milkyWaySprite, -600 * mwScale, -300 * mwScale, 1200 * mwScale, 600 * mwScale);
       ctx.restore();
 
-      // Stele indepartate care clipesc discret
       for (let i = 0; i < bgStars.length; i++) {
         const b = bgStars[i];
         const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(time * b.speed + b.phase));
@@ -2790,7 +3286,6 @@ See you in the next chapter. :)`
         ctx.fill();
       }
 
-      // Nebuloase discrete de fundal
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < nebulae.length; i++) {
@@ -2814,7 +3309,6 @@ See you in the next chapter. :)`
       }
       ctx.restore();
 
-      // Galaxii spirala indepartate
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < spirals.length; i++) {
@@ -2838,7 +3332,6 @@ See you in the next chapter. :)`
       }
       ctx.restore();
 
-      // Campul principal de stele 3D
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.prevZ = s.z;
@@ -2882,7 +3375,6 @@ See you in the next chapter. :)`
         }
       }
 
-      // Stele cazatoare / meteori
       if (Math.random() < 0.008) spawnComet();
       for (let i = comets.length - 1; i >= 0; i--) {
         const cm = comets[i];
@@ -2903,7 +3395,6 @@ See you in the next chapter. :)`
         ctx.stroke();
       }
 
-      // Planete 3D
       planets.sort((a, b) => b.z - a.z);
       for (let i = 0; i < planets.length; i++) {
         const p = planets[i];
@@ -2928,67 +3419,6 @@ See you in the next chapter. :)`
       setTimeout(() => el.remove(), 6300);
     }
 
-    let audioCtx = null;
-    let masterGain = null;
-    let soundEnabled = true;
-
-    function startSpaceAudio() {
-      if (!soundEnabled) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.0001;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 420;
-
-        const lfo = audioCtx.createOscillator();
-        const lfoGain = audioCtx.createGain();
-        lfo.frequency.value = 0.12;
-        lfoGain.gain.value = 180;
-        lfo.connect(lfoGain);
-        lfoGain.connect(filter.frequency);
-        lfo.start();
-
-        filter.connect(masterGain);
-        masterGain.connect(audioCtx.destination);
-
-        [65.41, 98.0, 146.83, 196.0, 246.94].forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = idx < 2 ? "sine" : "triangle";
-          osc.frequency.value = f;
-          osc.detune.value = (idx - 2) * 5;
-          g.gain.value = idx < 2 ? 0.18 : 0.07;
-          osc.connect(g);
-          g.connect(filter);
-          osc.start();
-        });
-      }
-
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-      masterGain.gain.setTargetAtTime(0.16, audioCtx.currentTime, 0.9);
-    }
-
-    function stopSpaceAudio() {
-      if (audioCtx && masterGain) {
-        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
-      }
-    }
-
-    function toggleSpaceAudio() {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "Sunet: On" : "Sunet: Off";
-      if (soundEnabled && galaxyActive) startSpaceAudio();
-      else stopSpaceAudio();
-    }
-
     function openGalaxy() {
       closeBookStage(); closeCats(); closeLilies(); closeConstellations();
       resizeGalaxy();
@@ -2998,7 +3428,6 @@ See you in the next chapter. :)`
       ctx.fillStyle = "#010205";
       ctx.fillRect(0, 0, w, h);
 
-      startSpaceAudio();
       animateGalaxy();
 
       setTimeout(spawnGalaxyMessage, 1400);
@@ -3010,7 +3439,6 @@ See you in the next chapter. :)`
       boosting = false;
       warpFactor = 0;
       galaxyOverlay.classList.remove("active");
-      stopSpaceAudio();
       cancelAnimationFrame(animFrameId);
       clearInterval(msgIntervalId);
       msgLayer.innerHTML = "";
@@ -3044,11 +3472,44 @@ See you in the next chapter. :)`
     }, { passive: true });
 
     window.addEventListener("touchend", () => { boosting = false; });
-if ("serviceWorker" in navigator) {
+
+    /* ============================================================
+       GLOBAL EVENTS & PWA SERVICE WORKER
+       ============================================================ */
+    window.addEventListener("resize", () => {
+      if (bookIsOpen) renderPages(currentPage, 1, true);
+      if (galaxyActive) resizeGalaxy();
+      if (constActive) resizeConstellations();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!introDismissed) {
+        if (e.key === "Enter" || e.key === " ") enterMainSite();
+        return;
+      }
+      if (galaxyActive) { if (e.key === "Escape") closeGalaxy(); return; }
+      if (constActive) {
+        if (e.key === "Escape") {
+          if (ariesRewardEl.classList.contains("visible")) closeAriesReward();
+          else if (constHintBox.classList.contains("visible")) toggleConstHint(false);
+          else closeConstellations();
+        }
+        return;
+      }
+      if (catsActive) { if (e.key === "Escape") closeCats(); return; }
+      if (liliesActive) { if (e.key === "Escape") closeLilies(); return; }
+      if (bookStageActive) {
+        if (e.key === "Escape") closeBookStage();
+        if (bookIsOpen && e.key === "ArrowRight") changePage(1);
+        if (bookIsOpen && e.key === "ArrowLeft") changePage(-1);
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-</script>
+  </script>
 </body>
 </html>
