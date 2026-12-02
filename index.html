@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pentru Deea</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="theme-color" content="#090205" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pentru Deea" />
+  <link rel="apple-touch-icon" href="imagini/fundal_mobil.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Lora", Georgia, serif;
+      color: #f3e9ec;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow: hidden;
+      background-color: #000;
+      background-image:
+        radial-gradient(circle at center, rgba(12, 3, 7, 0.35) 0%, rgba(0, 0, 0, 0.84) 100%),
+        url("imagini/fundal_pc.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        background-image:
+          radial-gradient(circle at center, rgba(12, 3, 7, 0.35) 0%, rgba(0, 0, 0, 0.84) 100%),
+          url("imagini/fundal_mobil.jpg");
+        background-attachment: scroll;
+        padding: 18px 14px;
+      }
+    }
+
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: radial-gradient(ellipse at 52% 40%, #1c050e 0%, #090205 46%, #000000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      opacity: 1;
+      transition: opacity 0.95s ease, transform 0.95s ease;
+    }
+
+    #intro-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #intro-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .intro-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe6f0 0%, #f5a6c6 45%, rgba(230, 110, 160, 0) 100%);
+      box-shadow: 0 0 12px rgba(245, 160, 195, 0.7);
+      animation: driftAir ease-in-out infinite;
+    }
+
+    @keyframes driftAir {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: var(--base-op);
+      }
+      50% {
+        transform: translate(var(--dx), var(--dy)) scale(1.18);
+        opacity: calc(var(--base-op) * 0.45);
+      }
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: introEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes introEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .intro-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #fff7fa;
+      text-shadow: 0 0 28px rgba(255, 185, 212, 0.32);
+      line-height: 1.15;
+    }
+
+    .intro-title span {
+      font-style: italic;
+      color: #ffe2ee;
+      text-shadow:
+        0 0 22px rgba(255, 175, 210, 0.5),
+        0 0 46px rgba(180, 60, 105, 0.35);
+    }
+
+    .intro-subtitle {
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(0.92rem, 2.2vw, 1.08rem);
+      color: rgba(235, 206, 218, 0.68);
+      letter-spacing: 0.3px;
+    }
+
+    .intro-hint {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: 0.78rem;
+      font-style: italic;
+      letter-spacing: 0.8px;
+      color: rgba(235, 195, 212, 0.4);
+      white-space: nowrap;
+      animation: hintPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+
+    .main-hub,
+    .moon-wrapper {
+      opacity: 0;
+      transition: opacity 0.9s ease 0.25s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .main-hub {
+      transform: translateY(14px);
+    }
+
+    body.entered .main-hub,
+    body.entered .moon-wrapper {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -10px;
+      border-radius: 50%;
+      background: rgba(255, 215, 225, 0.5);
+      box-shadow: 0 0 8px rgba(190, 70, 105, 0.65);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(-105vh) translateX(22px); opacity: 0; }
+    }
+
+    .main-hub {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 220, 232, 0.12) 0%,
+        rgba(28, 7, 15, 0.48) 38%,
+        rgba(6, 2, 4, 0.72) 100%
+      );
+      border: 1px solid rgba(255, 200, 220, 0.28);
+      border-top-color: rgba(255, 230, 240, 0.5);
+      border-left-color: rgba(255, 215, 230, 0.36);
+      border-radius: 26px;
+      padding: 24px;
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px rgba(255, 240, 246, 0.35),
+        inset 0 -18px 36px rgba(130, 25, 58, 0.16);
+      overflow: hidden;
+    }
+
+    .main-hub::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 28%,
+        transparent 52%
+      );
+      pointer-events: none;
+    }
+
+    .hub-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hub-card {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 215, 230, 0.1) 0%,
+        rgba(26, 6, 14, 0.58) 45%,
+        rgba(8, 2, 5, 0.78) 100%
+      );
+      border: 1px solid rgba(255, 190, 215, 0.22);
+      border-top-color: rgba(255, 225, 238, 0.42);
+      border-radius: 18px;
+      padding: 20px 14px;
+      color: #f3e9ec;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 235, 242, 0.25);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hub-card.featured {
+      grid-column: span 2;
+      padding: 22px 16px;
+    }
+
+    .hub-card:hover {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 195, 220, 0.22) 0%,
+        rgba(96, 20, 44, 0.72) 50%,
+        rgba(28, 6, 14, 0.88) 100%
+      );
+      border-color: rgba(255, 210, 228, 0.62);
+      transform: translateY(-3px);
+      box-shadow:
+        0 0 28px rgba(185, 55, 95, 0.42),
+        0 14px 32px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 245, 250, 0.45);
+    }
+
+    .hub-card-icon {
+      font-size: 1.15rem;
+      color: rgba(245, 185, 208, 0.9);
+      margin-bottom: 2px;
+    }
+
+    .hub-card-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #fff6f8;
+    }
+
+    .moon-wrapper {
+      position: fixed;
+      top: 20px;
+      right: 26px;
+      z-index: 100;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .moon-orb {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      box-shadow:
+        0 0 18px rgba(255, 245, 248, 0.45),
+        0 0 42px rgba(210, 150, 175, 0.3),
+        0 0 85px rgba(135, 30, 60, 0.28);
+      animation: moonPulse 6s ease-in-out infinite;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .moon-wrapper:hover .moon-orb {
+      transform: scale(1.09) rotate(4deg);
+      box-shadow:
+        0 0 24px rgba(255, 248, 252, 0.7),
+        0 0 56px rgba(225, 165, 190, 0.44),
+        0 0 105px rgba(160, 40, 75, 0.42);
+    }
+
+    #moon-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    @keyframes moonPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 16px rgba(255, 245, 248, 0.4),
+          0 0 38px rgba(210, 150, 175, 0.28),
+          0 0 75px rgba(135, 30, 60, 0.24);
+      }
+      50% {
+        box-shadow:
+          0 0 26px rgba(255, 248, 252, 0.65),
+          0 0 58px rgba(225, 165, 190, 0.42),
+          0 0 105px rgba(155, 38, 72, 0.4);
+      }
+    }
+
+    .moon-note {
+      margin-top: 12px;
+      max-width: 270px;
+      background: rgba(7, 2, 4, 0.95);
+      border: 1px solid rgba(195, 95, 122, 0.38);
+      color: #f7edf0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-align: right;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .moon-note.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .moon-phase-label {
+      font-family: "Lora", Georgia, serif;
+      font-style: normal;
+      font-size: 0.74rem;
+      letter-spacing: 0.6px;
+      color: rgba(235, 180, 200, 0.65);
+    }
+
+    .modal-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      perspective: 1800px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .modal-stage.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .stage-close-btn {
+      position: fixed;
+      top: 24px;
+      right: 26px;
+      z-index: 220;
+      background: rgba(8, 3, 5, 0.86);
+      color: #f3e9ec;
+      border: 1px solid rgba(195, 95, 122, 0.35);
+      padding: 9px 18px;
+      border-radius: 22px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+
+    .stage-close-btn:hover {
+      background: rgba(82, 16, 34, 0.92);
+      border-color: rgba(235, 155, 178, 0.68);
+    }
+
+    #book-cover {
+      position: relative;
+      width: 350px;
+      max-width: 86vw;
+      height: 505px;
+      max-height: 78vh;
+      cursor: pointer;
+      background: linear-gradient(125deg, #2d0814 0%, #120308 28%, #060203 68%, #1b050d 100%);
+      border: 1px solid rgba(195, 100, 125, 0.38);
+      border-left: 14px solid #380917;
+      border-radius: 5px 18px 18px 5px;
+      padding: 46px 34px 36px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow:
+        inset 18px 0 28px rgba(0, 0, 0, 0.72),
+        inset -2px 0 6px rgba(255, 200, 220, 0.06),
+        6px 0 0 -1px rgba(225, 205, 212, 0.12),
+        10px 0 0 -2px #070204,
+        13px 0 0 -2px rgba(225, 205, 212, 0.09),
+        16px 0 0 -3px #070204,
+        0 34px 85px rgba(0, 0, 0, 0.94);
+      transform-origin: left center;
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.35s ease;
+    }
+
+    #book-stage.active #book-cover {
+      transform: translateY(0) scale(1);
+    }
+
+    #book-cover:hover {
+      transform: translateY(-4px) rotateY(-7deg) scale(1.015);
+      box-shadow:
+        inset 18px 0 28px rgba(0, 0, 0, 0.72),
+        inset -2px 0 6px rgba(255, 200, 220, 0.1),
+        8px 0 0 -1px rgba(225, 205, 212, 0.16),
+        12px 0 0 -2px #070204,
+        16px 0 0 -2px rgba(225, 205, 212, 0.11),
+        0 40px 95px rgba(0, 0, 0, 0.96),
+        0 0 38px rgba(145, 32, 64, 0.32);
+    }
+
+    #book-cover.opening {
+      transform: rotateY(-108deg) scale(1.04) !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #book-cover::before {
+      content: "";
+      position: absolute;
+      inset: 14px 14px 14px 20px;
+      border: 1px solid rgba(195, 100, 125, 0.22);
+      border-radius: 3px 12px 12px 3px;
+      pointer-events: none;
+    }
+
+    #book-cover::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 8px;
+      width: 2px;
+      background: rgba(255, 185, 205, 0.1);
+      pointer-events: none;
+    }
+
+    .cover-ornament { font-size: 1.1rem; color: rgba(220, 145, 168, 0.6); letter-spacing: 6px; }
+    .cover-center { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .cover-title { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1.25; color: #fff5f8; text-shadow: 0 2px 18px rgba(190, 65, 105, 0.35); }
+    .cover-divider { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(215, 130, 155, 0.6), transparent); }
+    .cover-subtitle { font-size: 0.88rem; font-style: italic; color: rgba(235, 195, 208, 0.68); }
+    .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .cover-author { font-size: 0.9rem; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(242, 205, 216, 0.82); }
+    .cover-hint { font-size: 0.74rem; font-style: italic; color: rgba(235, 185, 200, 0.42); }
+
+    .real-book-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 960px;
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .real-book-wrapper.open { opacity: 1; transform: scale(1); }
+
+    .book-hardcover {
+      position: relative;
+      width: 100%;
+      height: 575px;
+      max-height: 76vh;
+      padding: 10px 14px 12px 14px;
+      background: linear-gradient(180deg, #22060f 0%, #080204 48%, #1a050c 100%);
+      border: 1px solid rgba(195, 100, 125, 0.34);
+      border-radius: 14px;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 210, 225, 0.1);
+      display: flex;
+    }
+
+    .book-ribbon {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 46px;
+      background: linear-gradient(180deg, #7a1634, #290611);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      z-index: 25;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+    }
+
+    .book-spread {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #060203;
+      box-shadow:
+        -5px 0 0 -1px rgba(235, 210, 218, 0.09),
+        5px 0 0 -1px rgba(235, 210, 218, 0.09),
+        0 6px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    .book-spine-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.58) 42%,
+        rgba(0, 0, 0, 0.92) 50%,
+        rgba(0, 0, 0, 0.58) 58%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .book-page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 36px 22px 36px;
+      overflow: hidden;
+      transition: opacity 0.24s ease, transform 0.24s ease, filter 0.24s ease;
+    }
+
+    .book-page.left-page {
+      background: linear-gradient(90deg, #16050b 0%, #0c0306 78%, #040102 100%);
+      border-right: 1px solid rgba(195, 100, 125, 0.1);
+      padding-right: 42px;
+    }
+
+    .book-page.right-page {
+      background: linear-gradient(90deg, #040102 0%, #0c0306 22%, #16050b 100%);
+      padding-left: 42px;
+    }
+
+    .book-page::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(195, 100, 125, 0.1);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .book-page.exit-right { opacity: 0; transform: translateX(18px); filter: blur(2px); }
+    .book-page.exit-left { opacity: 0; transform: translateX(-18px); filter: blur(2px); }
+
+    .page-scroll { flex: 1; overflow-y: auto; padding-right: 8px; scroll-behavior: smooth; }
+    .page-scroll::-webkit-scrollbar { width: 4px; }
+    .page-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 10px; }
+    .page-scroll::-webkit-scrollbar-thumb { background: rgba(135, 34, 62, 0.55); border-radius: 10px; }
+
+    @keyframes slideFromLeft {
+      0% { opacity: 0; transform: translateX(-26px); filter: blur(3px); }
+      100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+
+    @keyframes slideFromRight {
+      0% { opacity: 0; transform: translateX(26px); filter: blur(3px); }
+      100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+
+    .slide-ltr { opacity: 0; animation: slideFromLeft 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .slide-rtl { opacity: 0; animation: slideFromRight 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .delay-1 { animation-delay: 0.04s; }
+    .delay-2 { animation-delay: 0.13s; }
+    .delay-3 { animation-delay: 0.22s; }
+
+    .page-date { font-size: 0.74rem; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(225, 155, 175, 0.58); margin-bottom: 6px; }
+    .page-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.42rem; font-weight: 600; color: #fff6f8; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(195, 100, 125, 0.18); }
+    .page-body { font-size: 0.98rem; line-height: 1.82; color: rgba(242, 232, 236, 0.88); white-space: pre-line; text-align: left; padding-bottom: 10px; }
+    .page-empty-end { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(235, 190, 205, 0.42); font-style: italic; font-size: 0.95rem; text-align: center; }
+    .page-number { margin-top: 12px; padding-top: 8px; font-size: 0.78rem; font-style: italic; color: rgba(235, 190, 205, 0.44); text-align: center; }
+
+    .book-controls-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(8, 3, 5, 0.86);
+      color: #f3e9ec;
+      border: 1px solid rgba(195, 95, 122, 0.34);
+      padding: 9px 20px;
+      border-radius: 22px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease, opacity 0.3s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(88, 18, 38, 0.92);
+      border-color: rgba(235, 155, 178, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled { opacity: 0.26; cursor: default; }
+
+    .spread-indicator {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: rgba(235, 195, 208, 0.7);
+      padding: 0 6px;
+    }
+
+    .gallery-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(155deg, rgba(20, 5, 11, 0.94) 0%, rgba(6, 2, 4, 0.97) 100%);
+      border: 1px solid rgba(195, 95, 122, 0.34);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      transform: scale(0.95);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-stage.active .gallery-card { transform: scale(1); }
+    .gallery-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.55rem; font-weight: 500; color: #fff6f8; }
+    .gallery-frame { width: 100%; height: 320px; border-radius: 16px; overflow: hidden; background: #060204; border: 1px solid rgba(195, 95, 122, 0.24); display: flex; align-items: center; justify-content: center; position: relative; }
+    .gallery-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease; }
+    .gallery-frame img.loading { opacity: 0.25; }
+    .gallery-status { font-size: 0.88rem; font-style: italic; color: rgba(242, 192, 210, 0.82); min-height: 22px; }
+    .gallery-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* ===== CONSTELATII FULLSCREEN ===== */
+    #constellation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 480;
+      background: radial-gradient(ellipse at 50% 45%, #12061c 0%, #05020a 58%, #010003 100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #constellation-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #constellation-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .const-top-bar {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 490;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .const-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .const-mystery-btn {
+      background: rgba(58, 12, 32, 0.82) !important;
+      border-color: rgba(245, 160, 195, 0.55) !important;
+      color: #ffeaf2 !important;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 18px rgba(195, 55, 105, 0.42);
+    }
+
+    .const-mystery-btn:hover {
+      background: rgba(112, 22, 56, 0.92) !important;
+      border-color: rgba(255, 205, 228, 0.85) !important;
+      box-shadow: 0 0 24px rgba(235, 95, 150, 0.6);
+    }
+
+    .const-hint-box {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      z-index: 495;
+      width: min(320px, calc(100vw - 40px));
+      background: linear-gradient(155deg, rgba(24, 6, 16, 0.94), rgba(7, 2, 10, 0.96));
+      border: 1px solid rgba(235, 145, 185, 0.42);
+      border-radius: 18px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.82);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    .const-hint-box.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .const-hint-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.02rem;
+      color: #ffe2ee;
+      letter-spacing: 0.4px;
+    }
+
+    .const-hint-text {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: rgba(242, 225, 235, 0.86);
+    }
+
+    .const-hint-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .const-mini-btn {
+      background: rgba(78, 18, 44, 0.72);
+      color: #fff2f7;
+      border: 1px solid rgba(235, 155, 190, 0.42);
+      padding: 6px 13px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .const-mini-btn:hover {
+      background: rgba(125, 30, 68, 0.9);
+      border-color: rgba(255, 200, 225, 0.75);
+    }
+
+    .aries-reward-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 498;
+      background: rgba(3, 1, 8, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .aries-reward-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .aries-reward-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(155deg, rgba(36, 9, 22, 0.94) 0%, rgba(10, 3, 12, 0.97) 100%);
+      border: 1px solid rgba(245, 165, 200, 0.48);
+      border-radius: 24px;
+      padding: 30px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow:
+        0 0 55px rgba(195, 55, 110, 0.35),
+        0 28px 75px rgba(0, 0, 0, 0.9);
+      transform: scale(0.92);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aries-reward-overlay.visible .aries-reward-card {
+      transform: scale(1);
+    }
+
+    .aries-badge {
+      font-size: 0.74rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 195, 220, 0.8);
+    }
+
+    .aries-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: #fff6fa;
+      text-shadow: 0 0 20px rgba(235, 110, 165, 0.45);
+    }
+
+    .aries-msg {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(245, 232, 238, 0.9);
+      white-space: pre-line;
+    }
+
+    .const-bottom-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 490;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: min(92vw, 380px);
+    }
+
+    .const-name-input {
+      width: 100%;
+      background: rgba(8, 3, 14, 0.72);
+      border: 1px solid rgba(215, 175, 245, 0.28);
+      border-radius: 20px;
+      padding: 8px 16px;
+      color: #fff6fc;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      text-align: center;
+      outline: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .const-hint {
+      font-size: 0.75rem;
+      color: rgba(235, 215, 255, 0.48);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* ===== GALAXIE ===== */
+    #galaxy-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: #010205;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #galaxy-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
+    #galaxy-canvas { display: block; width: 100%; height: 100%; }
+
+    #galaxy-messages {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 505;
+    }
+
+    .galaxy-msg {
+      position: absolute;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 3.8vw, 2.6rem);
+      color: #f9f6fb;
+      text-align: center;
+      padding: 0 24px;
+      letter-spacing: 0.6px;
+      text-shadow:
+        0 0 14px rgba(255, 245, 250, 0.85),
+        0 0 32px rgba(175, 195, 255, 0.55),
+        0 0 60px rgba(80, 110, 190, 0.45);
+      will-change: transform, opacity, filter;
+      animation: flyMessage 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes flyMessage {
+      0% { opacity: 0; transform: translate(var(--mx), var(--my)) scale(0.32); filter: blur(10px); }
+      22% { opacity: 1; filter: blur(0px); }
+      74% { opacity: 0.94; filter: blur(0px); }
+      100% { opacity: 0; transform: translate(var(--mx), var(--my)) scale(1.75); filter: blur(7px); }
+    }
+
+    .galaxy-controls {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 510;
+      display: flex;
+      gap: 10px;
+    }
+
+    .galaxy-ui-btn {
+      background: rgba(6, 8, 16, 0.68);
+      color: rgba(245, 247, 255, 0.92);
+      border: 1px solid rgba(190, 205, 235, 0.25);
+      padding: 9px 16px;
+      border-radius: 22px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+
+    .galaxy-ui-btn:hover,
+    .galaxy-ui-btn.active {
+      background: rgba(38, 48, 82, 0.78);
+      border-color: rgba(225, 235, 255, 0.6);
+    }
+
+    .galaxy-hint {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 510;
+      font-size: 0.78rem;
+      letter-spacing: 0.9px;
+      color: rgba(220, 230, 250, 0.42);
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (max-width: 820px) {
+      .main-hub { padding: 18px; max-width: 440px; }
+      .hub-grid { gap: 12px; }
+      .hub-card { padding: 16px 10px; }
+      .moon-orb { width: 52px; height: 52px; }
+      .moon-wrapper { top: 14px; right: 14px; }
+      .stage-close-btn { top: 14px; right: 14px; padding: 8px 14px; font-size: 0.8rem; }
+      #book-cover { width: 295px; height: 435px; padding: 36px 24px 28px 32px; }
+      .cover-title { font-size: 1.65rem; }
+
+      .book-hardcover { height: 70vh; padding: 8px; }
+      .book-spread { grid-template-columns: 1fr; }
+      .book-spine-shadow, .book-ribbon, .book-page.right-page { display: none; }
+      .book-page.left-page { padding: 24px 22px 18px 24px; border-right: none; }
+      .page-title { font-size: 1.32rem; }
+      .page-body { font-size: 0.95rem; line-height: 1.75; }
+      .gallery-frame { height: 260px; }
+      .const-top-bar { top: 12px; left: 12px; right: 12px; }
+      .const-hint-box { top: 108px; right: 12px; }
+      .galaxy-controls { top: 14px; right: 14px; gap: 8px; }
+      .galaxy-ui-btn { padding: 8px 12px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="intro-screen" onclick="enterMainSite()">
+    <div id="intro-particles"></div>
+    <div class="intro-content">
+      <h1 class="intro-title">Am facut asta pentru <span>tine</span></h1>
+      <h2 class="intro-subtitle">Ceva mic, care poate insemna ceva.</h2>
+    </div>
+    <div class="intro-hint">Apasa oriunde pentru a continua</div>
+  </div>
+
+  <div id="particles"></div>
+
+  <div class="moon-wrapper" id="moon" title="Apasa-ma">
+    <div class="moon-orb">
+      <canvas id="moon-canvas" width="200" height="200"></canvas>
+    </div>
+    <div class="moon-note" id="moon-note">
+      <span>Are we looking at the same moon, aren't we?</span>
+      <span class="moon-phase-label" id="moon-phase-label"></span>
+    </div>
+  </div>
+
+  <main class="main-hub">
+    <div class="hub-grid">
+      <button class="hub-card featured" onclick="showBookStage()">
+        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-title">Carte</span>
+      </button>
+
+      <button class="hub-card" onclick="openGalaxy()">
+        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-title">Galaxie</span>
+      </button>
+
+      <button class="hub-card" onclick="openConstellations()">
+        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-title">Constelatii</span>
+      </button>
+
+      <button class="hub-card" onclick="openCats()">
+        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-title">Pisici</span>
+      </button>
+
+      <button class="hub-card" onclick="openLilies()">
+        <span class="hub-card-icon">✧</span>
+        <span class="hub-card-title">Crini</span>
+      </button>
+    </div>
+  </main>
+
+  <div id="book-stage" class="modal-stage">
+    <button class="stage-close-btn" onclick="closeBookStage()">Inchide</button>
+
+    <div id="book-cover" onclick="openBookFromCover()">
+      <div class="cover-ornament">✦</div>
+      <div class="cover-center">
+        <h1 class="cover-title" id="cover-title"></h1>
+        <div class="cover-divider"></div>
+        <p class="cover-subtitle" id="cover-subtitle"></p>
+      </div>
+      <div class="cover-bottom">
+        <span class="cover-author" id="cover-author"></span>
+        <span class="cover-hint">Apasa pe coperta pentru a deschide</span>
+      </div>
+    </div>
+
+    <div class="real-book-wrapper" id="book-open">
+      <div class="book-hardcover">
+        <div class="book-ribbon"></div>
+        <div class="book-spread">
+          <div class="book-spine-shadow"></div>
+
+          <section class="book-page left-page" id="left-page">
+            <div class="page-scroll" id="left-scroll">
+              <div class="page-date" id="left-date"></div>
+              <h2 class="page-title" id="left-title"></h2>
+              <div class="page-body" id="left-body"></div>
+            </div>
+            <div class="page-number" id="left-num"></div>
+          </section>
+
+          <section class="book-page right-page" id="right-page">
+            <div class="page-scroll" id="right-scroll">
+              <div class="page-date" id="right-date"></div>
+              <h2 class="page-title" id="right-title"></h2>
+              <div class="page-body" id="right-body"></div>
+            </div>
+            <div class="page-number" id="right-num"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="book-controls-bar">
+        <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">Inapoi</button>
+        <span class="spread-indicator" id="page-indicator"></span>
+        <button class="nav-btn" id="next-btn" onclick="changePage(1)">Inainte</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cats-stage" class="modal-stage">
+    <button class="stage-close-btn" onclick="closeCats()">Inchide</button>
+    <div class="gallery-card">
+      <h2 class="gallery-title">Pisici</h2>
+      <div class="gallery-frame">
+        <img id="cat-img" src="" alt="Pisica" />
+      </div>
+      <div class="gallery-status" id="cat-status">Apasa pe Mangaie sau ia alta pisica</div>
+      <div class="gallery-actions">
+        <button class="nav-btn" onclick="loadCat()">Alta pisica</button>
+        <button class="nav-btn" onclick="petCat()">Mangaie</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lilies-stage" class="modal-stage">
+    <button class="stage-close-btn" onclick="closeLilies()">Inchide</button>
+    <div class="gallery-card">
+      <h2 class="gallery-title">Crini</h2>
+      <div class="gallery-frame">
+        <img id="lily-img" src="" alt="Crin" />
+      </div>
+      <div class="gallery-status" id="lily-status">Se incarca...</div>
+      <div class="gallery-actions">
+        <button class="nav-btn" onclick="nextLily()">Alt crin</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="constellation-overlay">
+    <canvas id="constellation-canvas"></canvas>
+
+    <div class="const-top-bar">
+      <div class="const-group">
+        <button class="galaxy-ui-btn" id="const-add-btn" onclick="toggleAddStarMode()">Adauga stele: Off</button>
+        <button class="galaxy-ui-btn" onclick="undoConstellation()">Anuleaza</button>
+        <button class="galaxy-ui-btn" onclick="clearConstellationLines()">Sterge liniile</button>
+        <button class="galaxy-ui-btn" onclick="resetConstellationSky()">Cer nou</button>
+        <button class="galaxy-ui-btn" onclick="saveConstellationPng()">Salveaza poza</button>
+      </div>
+      <div class="const-group">
+        <button class="galaxy-ui-btn const-mystery-btn" id="const-hint-btn" onclick="toggleConstHint()">???</button>
+        <button class="galaxy-ui-btn" onclick="closeConstellations()">Inapoi</button>
+      </div>
+    </div>
+
+    <div class="const-hint-box" id="const-hint-box">
+      <div class="const-hint-title">Un mic secret pe cer</div>
+      <p class="const-hint-text">
+        Printre stelele astea se ascund 4 stele putin mai calde, asezate intr-un arc usor. Leaga-le intre ele ca sa vezi ce se intampla:)
+      </p>
+      <div class="const-hint-actions">
+        <button class="const-mini-btn" onclick="pulseAriesHint()">Da-mi un semn</button>
+        <button class="const-mini-btn" onclick="toggleConstHint(false)">Am inteles</button>
+      </div>
+    </div>
+
+    <div class="aries-reward-overlay" id="aries-reward">
+      <div class="aries-reward-card">
+        <span class="aries-badge">✦ ARIES • 12 APRILIE ✦</span>
+        <h3 class="aries-title" id="aries-reward-title"></h3>
+        <p class="aries-msg" id="aries-reward-msg"></p>
+        <button class="nav-btn" onclick="closeAriesReward()">Continua sa desenezi</button>
+      </div>
+    </div>
+
+    <div class="const-bottom-bar">
+      <input class="const-name-input" id="const-name" type="text" placeholder="Pune un nume constelatiei tale..." maxlength="40" />
+      <div class="const-hint">Apasa pe stele ca sa le legi • Apasa in gol ca sa incepi alta linie</div>
+    </div>
+  </div>
+
+  <div id="galaxy-overlay">
+    <canvas id="galaxy-canvas"></canvas>
+    <div id="galaxy-messages"></div>
+    <div class="galaxy-controls">
+      <button class="galaxy-ui-btn" id="sound-toggle" onclick="toggleSpaceAudio()">Sunet: On</button>
+      <button class="galaxy-ui-btn" onclick="closeGalaxy()">Inapoi</button>
+    </div>
+    <div class="galaxy-hint">Misca pentru directie • Tine apasat pentru warp</div>
+  </div>
+
+  <script>
+    const displayTotalPages = "∞";
+
+    const ariesSecret = {
+      title: "Ai gasit o!",
+      message: `Ai gasit constelatia zilei de 12 aprilie.
+
+Nu stiu daca te asteptai sa fie si un mic puzzle ascuns pe aici, dar am vrut sa ai propriul tau secret printre stele. :)`
+    };
+
+    const bookInfo = {
+      title: "Am scris asta pentru tine",
+      subtitle: "Cateva ganduri puse pe hartie",
+      author: "zuzu"
+    };
+
+    const pages = [
+      {
+        title: "Capitolul I — Inceputul...",
+        body: `Buna searaaaa!!! Dunno cand o sa fie gata toata chestia asta pe care o fac eu aici, acum, but here am I. O sa incep prin a te ruga sa nu lasi niciodata aceste lucruri care ti s-au intamplat de a lungul aniilor astora, cat si in prezent. Probabil ti-as spune sa nu ai dubii fata de tine si de ce anume esti tu capabila sa faci, si NU ma refer la lucruri negative pentru tine, care nu te ajuta la absolut nimic, ci la lucruri care te vor ajuta acum, cat si in viitor. Vreau sa-ti aduc aminte ca tu valorezi foarte mult, si nu pentru alte persoane, fie ele favorite, apropriate, cunoscute, etc, ci valorezi pentru tine.
+
+Nu sunt aici sa te simti judecata, sa te simti aiurea, prost sau in orice alt mod ti-ar trece prin cap. Nu vreau sa crezi ca te fortez cu anumite chestii, sa fii bine, etc. Sunt aici ca sa te fac sa inveti cum e defapt sa fii tu langa oamenii potriviti, dragi tie si apropriati. E un sentiment frumos odata ce l-ai capatat sa zic asa. O s-o spun si acum, imi pare sincer rau daca mai insist cu anumite lucruri, nu vreau asta, dar caut intelegere pentru tine. Poate te intebi "Cum adica intelegere?", pai, prin asta ma refer la intelegerea de cum anumiti oameni se pot comporta cu tine, de cum pot avea grija de tine si mai ales, pasa de tine. Poate o sa mai exagerez, inconstient, dar nu vreau sa crezi ca o sa fie intentionat. Intr-un fel ma oftic ca n-ai apucat sau nu ai avut ocazia sa experimentezi anumite lucruri care acum, in prezent ti se par ciudate, din pacate. Totusi, aceste lucruri pot aparea de la persoane diferite, cu scopuri si intentii diferite. Ce vreau sa spun prin asta, este ca, X vrea sa obtina anumite lucruri de la tine, incercand sa te faca sa ai incredere in el, oferindu-ti un fel de "bare minimum" pe cand, Y nu are asteptari din partea ta si ii pasa cu adevarat de sentimentele tale, starea ta si de tine. Genul asta de oameni o sa-i citesti destul de greut, dar am incredere in tine, esti inteligenta si-ti poti da seama. Probabil in tot ce voi scrie aici, o sa ti mai spun si exemple practice, pe care le am trait si eu, cum am reusit sa le depasesc si sa fiu relativ bine, sper sa te ajute si pe tine, macar putin.`
+      },
+      {
+        title: "Capitolul II — Ce am observat",
+        body: `Nu te judec cand ai anumite stari, cand te simti prost pentru o actiune facuta (daca este cazul) sau mai stiu eu. De fiecare data incerc sa inteleg, sa gandesc si sa ti ofer un raspuns care te-ar ajuta, poate nu mereu, nu pot spune orice perfect, si presupun ca e normal, dar incerc cat de mult sa ti inteleg sentimentele, gandurile si starile prin care treci. E complet normal sa te simti la pamant, sa te enervezi, sa injuri, sa te enervezi poate din cele mai mici lucruri, am fost si eu acolo si te inteleg :). Totusi, cand o sa mai ai episoade de genul, vreau doar sa-ti acorzi TIE timp, macar putin. Asa cum am promis, iti voi fi alaturi, chiar si atunci cand nu vei avea pe nimeni langa tine, indiferent de cat o sa dureze, imi asum TOTUL.
+
+Nu stiu sincer cum tu te consideri pe tine, daca te consideri slaba, puternica, calma, nervoasa, suparata and so on, dar vreau sa ti spun o parere a unei persoane care e aproape tu, dar intr un alt corp. Ca sa incep cu inceputul, in astea 10 zile de cand ne stim, am putut observa mai multe lucruri interesante la tine pe care o sa ti le spun mai jos:
+
+1. In astia 17 ani, ai luptat chiar daca a fost greu, dar inca esti aici. Ai vrut sa renunti, si nu doar o data. Lucrul asta mie imi arata ca esti devotata.
+
+2. Tin minte ca m-ai intrebat daca eu consider daca tu esti diferita si ai mai multe fete, ceea ce, poate atunci nu am stiut sa-ti raspund concret, dar acum sper sa intelegi. Chestia cu starile/fetele pleaca de la interactiuni, trecut si tine. Te ai obisnuit sa reactionezi relativ la fel in multe situatii, realizand apoi ca nu e tocmai ok reactia pe care o ai si te schimbi foarte rapid, de aici poate si senzatia asta de bipolaritate. Totusi, aceste schimbari si stari pe care le ai in functie de actiunile care ti se intampla, reies din trecutul tau. Poate, candva aveai mai multa rabdare, mult mai intelegatoare and so on. Lucrurile astea, din pacate s-au stins, dar nu de tot, nu mai ai rabdarea pe care o aveai inainte cu tine.`
+      },
+      {
+        title: "Capitolul III — Continuare",
+        body: `3. Esti indecisa. Poate te intrebi ce vreau sa spun prin asta? Pai, si acest aspect, din pacate face referire la tine in special. La felul in care tu ai crescut. Dar e okay, eu incerc sa te pun sa alegi cand vine vorba de jocuri (incepem usor) ca pe parcurs sa faci alegeri pentru tine, alegeri care te vor ajuta. Nu vreau sa crezi ca alegrile tale nu conteaza, sau ca alegi gresit, ca altei persoane nu i pica bine alegerea facuta de tine. Crede-ma ca daca o sa te lovesti de asa persoane, o sa-ti zica "Ba vezi ca mai bine facem asta in loc de asta". Parerea ta conteaza, crede-ma, chiar conteaza.
+
+4. Calma, dar nu mereu. Am observat ca ai inceput sa ti controlezi emotiile in diferite situatii, unde, in mod normal te enervai. Daca ma intrebi pe mine, lucrul asta este un pas inainte, pentru tine.
+
+Inca mai sunt lucruri de spus, lucruri pe care ti le voi spune pe parcurs, odata ce te voi cunoaste mai bine, dar curand.
+
+Referitor la acel .docx pe care mi l ai trimis, unde am si plans spre surprinderea mea, vreau sa stii un lucru de la inceput: nu trebuie sa te mai simti ca acum o luna, doua, trei, nu trebuie sa te simti ca si cum ai fi un pansament care acopera si vindeca o rana a cuiva si apoi este aruncat complet. Prezenta ta conteaza, cel putin pentru mine, chiar conteaza, poate suna absurd asta deoarece nu ne cunoastem de asa mult timp, dar aparent, dupa zilele astea prin care am experimentat si eu cum e sa vorbesti cu tine, cum e sa mi povestesti intamplari frumoase sau mai putin frumoase, m au facut sa imi placa compania ta, sa te am pe aici, prin jurul meu.`
+      },
+      {
+        title: "Capitolul IV — Fara asteptari",
+        body: `Tu tot imi spui ca nu ai nevoie de ajutor, ca poti sa te ajuti si singura, stiu asta, stiu ca poti, esti puternica, dar nu vreau sa ti ingreunezi munca, vreau doar sa te ajut, sa ti fie mai usor sa te recunosti pe tine, sa te simti pe tine ca acasa. Si daaa, stiu, e greu, e super greu si stanjenitor, but i can be the shoulder you can cry on without feeling judged. Si te roooog, nu-mi mai spune sa nu ma bag in asta, sa nu fac nu stiu ce, etc, crede ma, stiu ce fac, stiu in ce ma bag, imi doresc sa te ajut chiar daca nu castig nimic din asta. Sau poate ca o sa castig? Poate ca am castigat deja, fara ca tu sa ti dai seama. Am castigat o prietenie, o prietena noua si extraordinara. Si iti multumesc ca ai ales asta, sa fim prieteni :). But other than that, nu am asteptari sa mi oferi ceva la schimb, nici nu ma gandesc la asta si nici nu vreau. Tot ce fac acum, fac pentru ca meriti si vreau asta. Esti un om minunat, chiar daca la suprafata consideri ca nu pari, eu am putut observa asta, sa stii.
+
+Din punctul meu de vedere, meriti multe lucruri frumoase, sa fii fericita si sa zambesti, dar i guess, bula asta in care stai tu inca nu ti permite. But hey, inca putin si o sa poti sa fii tu, asa cum te ai imaginat. Bout ur dreams, usor usor, eu zic ca o sa poti sa ti le indeplinesti, chiar daca unele pot parea imposibile, eu cred in tine, chiar cred in tine si vreau sa vad ca reusesti, ca ai ajuns acolo unde ti ai propus (stii destul de bine la ce ma refer :) ).`
+      },
+      {
+        title: "Capitolul V — Ai grija de tine",
+        body: `Bout the people around you, am observat ca nu multi iti mai fac asa mult rau, sau cel putin nu te mai stresezi asa mult pe chestia asta, ceea ce e un lucru bun. Realitatea trista e ca, chiar si oamenii de langa tine, pe care ii consideri foarte dar foarte apropriati te pot dezamagi. Motiv pentru care, asa cum am mai spus, cu pasi marunti o sa am eu grija de tine sa te faci tu singura fericita, din lucrurile pe care tu le faci, pentru tine si nu pentru altcineva. Trebuie sa te ajuti si pe tinee, ai ajutat suficienta lume, acum e randul tau, bine? Meriti si tu sa fii bine, chiar daca ai avut ani intregi de suferinta si neintelegere.
+
+Anyway, once i get to know you a little better, imma write more bout you.
+But till then, te rog din suflet sa ai grija de tine. And dont forget, im here with you.
+
+You ain't alone in this.`
+      },
+      {
+        title: "Capitolul VI — Despre proiectul asta",
+        body: `Am zis sa mai adaug si cateva pagini in plus aici, pe langa ce ti-am scris deja, just because.
+
+Site-ul asta mic l-am facut fix cu gandul la tine si la chestiile care iti plac. De asta sunt crinii visinii si nu numai pe fundal, luna aia pe care o poti apasa si Galaxia aia interesanta. Daca n-ai intrat inca pe Galaxie, da un click acolo cand ai chef de 2 minute de liniste si tine apasat pe ecran daca vrei sa mergi mai repede :).
+
+Nu e nimic complicat si nici nu vreau sa para cine stie ce, e doar un loc mic al tau unde poti sa intri oricand ai chef, fie ca ai o zi buna sau una mai aiurea.`
+      },
+      {
+        title: "Capitolul VII — Cand faci overthinking",
+        body: `Stiu ca mai ai momente in care mintea o ia pe aratura si incepi sa te gandesti la 100 de chestii deodata, asa ca iti las aici cateva lucruri simple:
+
+1. Nu trebuie sa rezolvi totul azi. Unele chestii chiar se rezolva de la sine daca le lasi putin in pace.
+2. E complet okay sa nu ai chef de nimic uneori si sa iei o pauza de la toata lumea.
+3. Cand prinzi o zi buna, bucura-te de ea fara sa astepti mereu sa se strice ceva. Meriti sa ai si zile din astea chill, pe bune.
+4. Si daca tot simti ca ai prea multe in cap, da un mesaj random, jucam ceva sau vorbim despre orice prostie ca sa ti mai iei gandul.`
+      },
+      {
+        title: "Capitolul VIII — Va urma...",
+        body: `Cam atat pentru acum, dar cartea asta ramane deschisa. O sa mai adaug pagini aici pe parcurs, cand mai strangem amintiri, glume sau pur si simplu cand mai am chef sa-ti las cate ceva de citit.
+
+Chiar ma bucur ca ne-am cunoscut si ca vorbim, chiar daca a fost random la inceput. Ramai asa cum esti si nu uita sa mai fii si blanda cu tine din cand in cand.
+
+See you in the next chapter. :)`
+      }
+    ];
+
+    const galaxyMessages = [
+      "Esti minunata.",
+      "Ma bucur ca existi.",
+      "Prezenta ta chiar conteaza.",
+      "Esti suficienta exact asa cum esti.",
+      "Meriti lucruri frumoase.",
+      "Nu esti singura.",
+      "Aici nu trebuie sa repari nimic."
+    ];
+
+    const introScreen = document.getElementById("intro-screen");
+    const introParticles = document.getElementById("intro-particles");
+    let introDismissed = false;
+
+    for (let i = 0; i < 42; i++) {
+      const dot = document.createElement("span");
+      dot.className = "intro-dot";
+      const size = Math.random() * 6 + 3;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      dot.style.setProperty("--base-op", (Math.random() * 0.55 + 0.25).toFixed(2));
+      dot.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
+      dot.style.setProperty("--dy", `${-(Math.random() * 34 + 12)}px`);
+      dot.style.animationDuration = `${(Math.random() * 6 + 5).toFixed(1)}s`;
+      dot.style.animationDelay = `${(-Math.random() * 6).toFixed(1)}s`;
+      if (size > 6.5) dot.style.filter = "blur(1.2px)";
+      introParticles.appendChild(dot);
+    }
+
+    function enterMainSite() {
+      if (introDismissed) return;
+      introDismissed = true;
+      introScreen.classList.add("fade-out");
+      document.body.classList.add("entered");
+      setTimeout(() => {
+        introScreen.style.display = "none";
+      }, 980);
+    }
+
+    function getLunarPhaseInfo(date = new Date()) {
+      const synodicMonth = 29.53058867;
+      const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const diffDays = (date.getTime() - knownNewMoon) / 86400000;
+      const phase = ((diffDays % synodicMonth) + synodicMonth) % synodicMonth / synodicMonth;
+      const illumination = Math.round((1 - Math.cos(phase * Math.PI * 2)) * 50);
+
+      let name = "Luna plina";
+      if (phase < 0.03 || phase >= 0.97) name = "Luna noua";
+      else if (phase < 0.22) name = "Semiluna in crestere";
+      else if (phase < 0.28) name = "Primul patrar";
+      else if (phase < 0.47) name = "Luna in crestere";
+      else if (phase < 0.53) name = "Luna plina";
+      else if (phase < 0.72) name = "Luna in descrestere";
+      else if (phase < 0.78) name = "Ultimul patrar";
+      else name = "Semiluna in descrestere";
+
+      return { phase, illumination, name };
+    }
+
+    function renderRealisticMoon() {
+      const c = document.getElementById("moon-canvas");
+      const g = c.getContext("2d");
+      const size = c.width;
+      const r = size / 2;
+      const moonInfo = getLunarPhaseInfo();
+
+      document.getElementById("moon-phase-label").textContent =
+        `${moonInfo.name} • ${moonInfo.illumination}%`;
+
+      g.clearRect(0, 0, size, size);
+      g.save();
+      g.beginPath();
+      g.arc(r, r, r - 1, 0, Math.PI * 2);
+      g.clip();
+
+      const base = g.createRadialGradient(r * 0.72, r * 0.68, r * 0.08, r, r, r * 1.05);
+      base.addColorStop(0, "#fffdf9");
+      base.addColorStop(0.42, "#efe3e6");
+      base.addColorStop(0.78, "#ccb4bc");
+      base.addColorStop(1, "#8c707a");
+      g.fillStyle = base;
+      g.fillRect(0, 0, size, size);
+
+      const maria = [
+        { x: 0.36, y: 0.38, rx: 0.24, ry: 0.19, rot: -0.4, a: 0.22 },
+        { x: 0.62, y: 0.44, rx: 0.21, ry: 0.25, rot: 0.3, a: 0.2 },
+        { x: 0.48, y: 0.66, rx: 0.26, ry: 0.16, rot: 0.2, a: 0.17 },
+        { x: 0.28, y: 0.58, rx: 0.15, ry: 0.18, rot: -0.2, a: 0.16 },
+        { x: 0.68, y: 0.28, rx: 0.14, ry: 0.12, rot: 0.5, a: 0.15 }
+      ];
+
+      maria.forEach((m) => {
+        g.save();
+        g.translate(m.x * size, m.y * size);
+        g.rotate(m.rot);
+        const mg = g.createRadialGradient(0, 0, 2, 0, 0, m.rx * size);
+        mg.addColorStop(0, `rgba(92, 72, 84, ${m.a})`);
+        mg.addColorStop(0.65, `rgba(110, 88, 100, ${m.a * 0.6})`);
+        mg.addColorStop(1, "rgba(110, 88, 100, 0)");
+        g.scale(1, m.ry / m.rx);
+        g.fillStyle = mg;
+        g.beginPath();
+        g.arc(0, 0, m.rx * size, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      });
+
+      const craters = [
+        { x: 0.32, y: 0.34, r: 12 },
+        { x: 0.64, y: 0.56, r: 15 },
+        { x: 0.52, y: 0.26, r: 9 },
+        { x: 0.42, y: 0.72, r: 11 },
+        { x: 0.74, y: 0.40, r: 8 },
+        { x: 0.24, y: 0.55, r: 7 },
+        { x: 0.58, y: 0.76, r: 7 },
+        { x: 0.46, y: 0.48, r: 6 },
+        { x: 0.36, y: 0.62, r: 5 },
+        { x: 0.68, y: 0.68, r: 6 },
+        { x: 0.28, y: 0.24, r: 5 },
+        { x: 0.78, y: 0.54, r: 5 },
+        { x: 0.54, y: 0.38, r: 4 },
+        { x: 0.40, y: 0.22, r: 4 }
+      ];
+
+      craters.forEach((cr) => {
+        const cx = cr.x * size;
+        const cy = cr.y * size;
+        g.fillStyle = "rgba(85, 65, 76, 0.22)";
+        g.beginPath();
+        g.arc(cx, cy, cr.r, 0, Math.PI * 2);
+        g.fill();
+
+        const cg = g.createRadialGradient(cx + cr.r * 0.25, cy + cr.r * 0.25, cr.r * 0.1, cx, cy, cr.r);
+        cg.addColorStop(0, "rgba(255, 250, 252, 0.35)");
+        cg.addColorStop(0.75, "rgba(120, 96, 108, 0.18)");
+        cg.addColorStop(1, "rgba(70, 52, 62, 0.35)");
+        g.fillStyle = cg;
+        g.beginPath();
+        g.arc(cx, cy, cr.r * 0.88, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      const p = moonInfo.phase;
+      const waxing = p <= 0.5;
+      const k = Math.cos(p * Math.PI * 2);
+      const terminatorRx = Math.abs(k) * r;
+
+      const shadowCanvas = document.createElement("canvas");
+      shadowCanvas.width = size;
+      shadowCanvas.height = size;
+      const sg = shadowCanvas.getContext("2d");
+
+      sg.fillStyle = "rgba(10, 4, 9, 0.86)";
+      sg.beginPath();
+      if (waxing) {
+        sg.arc(r, r, r, Math.PI * 0.5, Math.PI * 1.5, false);
+        sg.ellipse(r, r, terminatorRx, r, 0, Math.PI * 1.5, Math.PI * 0.5, k < 0);
+      } else {
+        sg.arc(r, r, r, Math.PI * 1.5, Math.PI * 0.5, false);
+        sg.ellipse(r, r, terminatorRx, r, 0, Math.PI * 0.5, Math.PI * 1.5, k < 0);
+      }
+      sg.closePath();
+      sg.fill();
+
+      g.save();
+      g.filter = "blur(5px)";
+      g.drawImage(shadowCanvas, 0, 0);
+      g.restore();
+
+      const limb = g.createRadialGradient(r, r, r * 0.72, r, r, r);
+      limb.addColorStop(0, "rgba(255, 255, 255, 0)");
+      limb.addColorStop(1, "rgba(18, 5, 12, 0.42)");
+      g.fillStyle = limb;
+      g.fillRect(0, 0, size, size);
+
+      g.restore();
+    }
+
+    renderRealisticMoon();
+
+    document.getElementById("cover-title").textContent = bookInfo.title;
+    document.getElementById("cover-subtitle").textContent = bookInfo.subtitle;
+    document.getElementById("cover-author").textContent = bookInfo.author;
+    document.getElementById("aries-reward-title").textContent = ariesSecret.title;
+    document.getElementById("aries-reward-msg").textContent = ariesSecret.message;
+
+    const bookStage = document.getElementById("book-stage");
+    const bookCover = document.getElementById("book-cover");
+    const bookOpen = document.getElementById("book-open");
+
+    const leftPageEl = document.getElementById("left-page");
+    const rightPageEl = document.getElementById("right-page");
+    const leftScroll = document.getElementById("left-scroll");
+    const rightScroll = document.getElementById("right-scroll");
+    const leftDate = document.getElementById("left-date");
+    const leftTitle = document.getElementById("left-title");
+    const leftBody = document.getElementById("left-body");
+    const leftNum = document.getElementById("left-num");
+    const rightDate = document.getElementById("right-date");
+    const rightTitle = document.getElementById("right-title");
+    const rightBody = document.getElementById("right-body");
+    const rightNum = document.getElementById("right-num");
+    const indicatorEl = document.getElementById("page-indicator");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    let bookStageActive = false;
+    let bookIsOpen = false;
+    let currentPage = 0;
+    let isTransitioning = false;
+
+    function isSpreadMode() { return window.innerWidth > 820; }
+
+    function showBookStage() {
+      closeCats(); closeLilies();
+      bookStageActive = true;
+      bookIsOpen = false;
+      bookCover.style.display = "flex";
+      bookCover.classList.remove("opening");
+      bookOpen.style.display = "none";
+      bookOpen.classList.remove("open");
+      bookStage.classList.add("active");
+    }
+
+    function openBookFromCover() {
+      if (bookIsOpen) return;
+      bookIsOpen = true;
+      bookCover.classList.add("opening");
+      setTimeout(() => {
+        bookCover.style.display = "none";
+        bookOpen.style.display = "flex";
+        requestAnimationFrame(() => {
+          bookOpen.classList.add("open");
+          renderPages(currentPage, 1, true);
+        });
+      }, 420);
+    }
+
+    function backToCover() {
+      if (!bookIsOpen || isTransitioning) return;
+      bookIsOpen = false;
+      bookOpen.classList.remove("open");
+      setTimeout(() => {
+        bookOpen.style.display = "none";
+        bookCover.style.display = "flex";
+        requestAnimationFrame(() => bookCover.classList.remove("opening"));
+      }, 320);
+    }
+
+    function closeBookStage() {
+      bookStageActive = false;
+      bookIsOpen = false;
+      bookStage.classList.remove("active");
+      setTimeout(() => {
+        bookCover.classList.remove("opening");
+        bookOpen.classList.remove("open");
+        bookOpen.style.display = "none";
+        bookCover.style.display = "flex";
+      }, 420);
+    }
+
+    function triggerSlideAnimation(el, dirClass, delayClass) {
+      el.classList.remove("slide-ltr", "slide-rtl", "delay-1", "delay-2", "delay-3");
+      void el.offsetWidth;
+      el.classList.add(dirClass, delayClass);
+    }
+
+    function fillSide(dateEl, titleEl, bodyEl, numEl, pageObj, pageNumber, dirClass) {
+      if (!pageObj) {
+        dateEl.textContent = ""; dateEl.style.display = "none";
+        titleEl.textContent = ""; titleEl.style.display = "none";
+        bodyEl.innerHTML = `<div class="page-empty-end"><span>✦</span><span>Va urma...</span></div>`;
+        numEl.textContent = "";
+        return;
+      }
+      if (pageObj.date) {
+        dateEl.style.display = "block";
+        dateEl.textContent = pageObj.date;
+        triggerSlideAnimation(dateEl, dirClass, "delay-1");
+      } else {
+        dateEl.textContent = ""; dateEl.style.display = "none";
+      }
+      titleEl.style.display = "block";
+      titleEl.textContent = pageObj.title;
+      bodyEl.textContent = pageObj.body;
+      numEl.textContent = `${pageNumber}`;
+      triggerSlideAnimation(titleEl, dirClass, "delay-2");
+      triggerSlideAnimation(bodyEl, dirClass, "delay-3");
+    }
+
+    function renderPages(index, dir = 1, instant = false) {
+      const spread = isSpreadMode();
+      let leftIdx = index;
+      if (spread && leftIdx % 2 !== 0) leftIdx -= 1;
+      currentPage = Math.max(0, leftIdx);
+
+      const enterClass = dir >= 0 ? "slide-ltr" : "slide-rtl";
+      const exitClass = dir >= 0 ? "exit-right" : "exit-left";
+
+      const update = () => {
+        leftScroll.scrollTop = 0;
+        rightScroll.scrollTop = 0;
+        leftPageEl.classList.remove("exit-right", "exit-left");
+        rightPageEl.classList.remove("exit-right", "exit-left");
+
+        fillSide(leftDate, leftTitle, leftBody, leftNum, pages[currentPage], currentPage + 1, enterClass);
+
+        if (spread) {
+          const rightIdx = currentPage + 1;
+          fillSide(rightDate, rightTitle, rightBody, rightNum, pages[rightIdx], rightIdx + 1, enterClass);
+          const shownEnd = Math.min(currentPage + 2, pages.length);
+          indicatorEl.textContent = `Paginile ${currentPage + 1}-${shownEnd} din ${displayTotalPages}`;
+          nextBtn.disabled = currentPage + 2 >= pages.length;
+        } else {
+          indicatorEl.textContent = `Pagina ${currentPage + 1} din ${displayTotalPages}`;
+          nextBtn.disabled = currentPage + 1 >= pages.length;
+        }
+
+        prevBtn.disabled = false;
+        isTransitioning = false;
+      };
+
+      if (instant) {
+        update();
+      } else {
+        isTransitioning = true;
+        leftPageEl.classList.add(exitClass);
+        rightPageEl.classList.add(exitClass);
+        setTimeout(update, 220);
+      }
+    }
+
+    function changePage(dir) {
+      if (isTransitioning || !bookIsOpen) return;
+      const step = isSpreadMode() ? 2 : 1;
+      if (dir < 0 && currentPage === 0) { backToCover(); return; }
+      const next = currentPage + dir * step;
+      if (next >= 0 && next < pages.length) renderPages(next, dir, false);
+    }
+
+    /* ===== PISICI ===== */
+    const catsStage = document.getElementById("cats-stage");
+    const catImg = document.getElementById("cat-img");
+    const catStatus = document.getElementById("cat-status");
+    let catsActive = false;
+    let catPets = 0;
+
+    async function loadCat() {
+      catImg.classList.add("loading");
+      try {
+        const res = await fetch("https://api.thecatapi.com/v1/images/search");
+        const data = await res.json();
+        catImg.onload = () => catImg.classList.remove("loading");
+        catImg.src = data[0].url;
+      } catch {
+        catImg.classList.remove("loading");
+        catStatus.textContent = "Nu s-a putut incarca pisica, incearca din nou.";
+      }
+    }
+
+    function petCat() {
+      catPets++;
+      const lines = [
+        "Prrr...",
+        "Iti permite inca o mangaiere.",
+        "A clipit lent aprobator.",
+        "Se preface ca nu-i pasa, dar ii place."
+      ];
+      catStatus.textContent = `${lines[catPets % lines.length]} (${catPets})`;
+    }
+
+    function openCats() {
+      closeBookStage(); closeLilies();
+      catsActive = true;
+      catsStage.classList.add("active");
+      if (!catImg.src || catImg.src === window.location.href) loadCat();
+    }
+
+    function closeCats() {
+      catsActive = false;
+      catsStage.classList.remove("active");
+    }
+
+    /* ===== CRINI ===== */
+    const liliesStage = document.getElementById("lilies-stage");
+    const lilyImg = document.getElementById("lily-img");
+    const lilyStatus = document.getElementById("lily-status");
+    let liliesActive = false;
+    let lilyPool = [];
+    let lilyIndex = 0;
+
+    async function fetchLilies() {
+      lilyStatus.textContent = "Se incarca crinii...";
+      try {
+        const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Lilium%20flower%20filetype:bitmap&gsrnamespace=6&gsrlimit=40&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
+        const res = await fetch(url);
+        const data = await res.json();
+        const items = Object.values(data.query.pages || {});
+        const valid = [];
+
+        items.forEach((item) => {
+          const info = item.imageinfo && item.imageinfo[0];
+          const src = info && (info.thumburl || info.url);
+          if (src && /\.(jpe?g|png|webp)(\?|$)/i.test(src)) {
+            const cleanName = item.title
+              .replace(/^File:/i, "")
+              .replace(/\.[^.]+$/, "")
+              .replace(/[_-]+/g, " ")
+              .trim();
+            valid.push({ src, name: cleanName.slice(0, 52) });
+          }
+        });
+
+        for (let i = valid.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [valid[i], valid[j]] = [valid[j], valid[i]];
+        }
+
+        lilyPool = valid;
+        lilyIndex = 0;
+        if (lilyPool.length > 0) showCurrentLily();
+        else lilyStatus.textContent = "Nu s-au gasit crini acum.";
+      } catch {
+        lilyStatus.textContent = "Nu s-au putut incarca crinii, incearca din nou.";
+      }
+    }
+
+    function showCurrentLily() {
+      if (!lilyPool.length) return;
+      const item = lilyPool[lilyIndex % lilyPool.length];
+      lilyImg.classList.add("loading");
+      lilyImg.onload = () => lilyImg.classList.remove("loading");
+      lilyImg.src = item.src;
+      lilyStatus.textContent = item.name || "Crin";
+    }
+
+    function nextLily() {
+      if (!lilyPool.length) { fetchLilies(); return; }
+      lilyIndex++;
+      showCurrentLily();
+    }
+
+    function openLilies() {
+      closeBookStage(); closeCats();
+      liliesActive = true;
+      liliesStage.classList.add("active");
+      if (!lilyPool.length) fetchLilies();
+    }
+
+    function closeLilies() {
+      liliesActive = false;
+      liliesStage.classList.remove("active");
+    }
+
+    /* ===== CONSTELATII + PUZZLE BERBECUL (ARIES) ===== */
+    const constOverlay = document.getElementById("constellation-overlay");
+    const constCanvas = document.getElementById("constellation-canvas");
+    const cctx = constCanvas.getContext("2d");
+    const constAddBtn = document.getElementById("const-add-btn");
+    const constNameInput = document.getElementById("const-name");
+    const constHintBox = document.getElementById("const-hint-box");
+    const ariesRewardEl = document.getElementById("aries-reward");
+
+    let constActive = false;
+    let constAnimId = null;
+    let cw = 0, ch = 0, cdpr = 1;
+    let constBgStars = [];
+    let constNodes = [];
+    let constLines = [];
+    let ariesNodes = [];
+    let ariesSolved = false;
+    let ariesPulseUntil = 0;
+    let selectedNode = null;
+    let hoverPos = null;
+    let addStarMode = false;
+    let constTime = 0;
+
+    function resizeConstellations() {
+      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      constCanvas.width = Math.floor(cw * cdpr);
+      constCanvas.height = Math.floor(ch * cdpr);
+      cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+    }
+
+    function resetConstellationSky() {
+      constBgStars = [];
+      constNodes = [];
+      constLines = [];
+      ariesNodes = [];
+      ariesSolved = false;
+      ariesPulseUntil = 0;
+      selectedNode = null;
+      closeAriesReward();
+
+      for (let i = 0; i < 160; i++) {
+        constBgStars.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 1.3 + 0.3,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.03 + 0.01
+        });
+      }
+
+      const scale = Math.max(0.62, Math.min(1.18, Math.min(cw, ch) / 620));
+      const baseX = cw * 0.5 + (Math.random() - 0.5) * cw * 0.16;
+      const baseY = ch * 0.48 + (Math.random() - 0.5) * ch * 0.12;
+      const ariesPattern = [
+        { dx: -135, dy: -46, r: 3.0 },
+        { dx: -18,  dy: -24, r: 4.1 },
+        { dx: 78,   dy: 16,  r: 3.4 },
+        { dx: 118,  dy: 64,  r: 2.8 }
+      ];
+
+      ariesPattern.forEach((pt, idx) => {
+        const node = {
+          x: baseX + pt.dx * scale,
+          y: baseY + pt.dy * scale,
+          r: pt.r,
+          phase: Math.random() * Math.PI * 2,
+          isAries: true,
+          ariesIdx: idx
+        };
+        ariesNodes.push(node);
+        constNodes.push(node);
+      });
+
+      const marginX = Math.max(40, cw * 0.08);
+      const marginY = Math.max(95, ch * 0.14);
+      const count = cw < 700 ? 24 : 38;
+
+      for (let i = 0; i < count; i++) {
+        let tries = 0;
+        let x, y, ok;
+        do {
+          x = marginX + Math.random() * (cw - marginX * 2);
+          y = marginY + Math.random() * (ch - marginY * 2);
+          ok = constNodes.every((n) => Math.hypot(n.x - x, n.y - y) > 58);
+          tries++;
+        } while (!ok && tries < 25);
+
+        constNodes.push({
+          x, y,
+          r: Math.random() * 1.9 + 2.2,
+          phase: Math.random() * Math.PI * 2,
+          isAries: false
+        });
+      }
+    }
+
+    function toggleConstHint(forceState) {
+      if (typeof forceState === "boolean") {
+        constHintBox.classList.toggle("visible", forceState);
+      } else {
+        constHintBox.classList.toggle("visible");
+      }
+    }
+
+    function pulseAriesHint() {
+      ariesPulseUntil = performance.now() + 3200;
+      toggleConstHint(false);
+    }
+
+    function closeAriesReward() {
+      ariesRewardEl.classList.remove("visible");
+    }
+
+    function isAriesEdge(l) {
+      if (!l.a.isAries || !l.b.isAries) return false;
+      return Math.abs(l.a.ariesIdx - l.b.ariesIdx) === 1;
+    }
+
+    function checkAriesPuzzle() {
+      if (ariesSolved || ariesNodes.length < 4) return;
+      const needed = [[0, 1], [1, 2], [2, 3]];
+      const allFound = needed.every(([i, j]) =>
+        constLines.some((l) =>
+          (l.a === ariesNodes[i] && l.b === ariesNodes[j]) ||
+          (l.a === ariesNodes[j] && l.b === ariesNodes[i])
+        )
+      );
+
+      if (allFound) {
+        ariesSolved = true;
+        toggleConstHint(false);
+        if (!constNameInput.value.trim()) {
+          constNameInput.value = "Aries • 12 Aprilie";
+        }
+        setTimeout(() => {
+          ariesRewardEl.classList.add("visible");
+        }, 450);
+      }
+    }
+
+    function toggleAddStarMode() {
+      addStarMode = !addStarMode;
+      constAddBtn.textContent = addStarMode ? "Adauga stele: On" : "Adauga stele: Off";
+      constAddBtn.classList.toggle("active", addStarMode);
+    }
+
+    function undoConstellation() {
+      if (constLines.length > 0) {
+        const last = constLines.pop();
+        selectedNode = last.a;
+      } else {
+        selectedNode = null;
+      }
+    }
+
+    function clearConstellationLines() {
+      constLines = [];
+      selectedNode = null;
+      ariesSolved = false;
+      closeAriesReward();
+    }
+
+    function drawConstellationsFrame() {
+      if (!constActive) return;
+      constTime++;
+      const now = performance.now();
+      const pulsingHint = now < ariesPulseUntil;
+
+      const bg = cctx.createRadialGradient(cw * 0.5, ch * 0.45, 0, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.8);
+      bg.addColorStop(0, "#14061f");
+      bg.addColorStop(0.55, "#06020d");
+      bg.addColorStop(1, "#010003");
+      cctx.fillStyle = bg;
+      cctx.fillRect(0, 0, cw, ch);
+
+      for (let i = 0; i < constBgStars.length; i++) {
+        const s = constBgStars[i];
+        const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(constTime * s.speed + s.phase));
+        cctx.fillStyle = `rgba(235, 220, 255, ${tw * 0.55})`;
+        cctx.beginPath();
+        cctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      cctx.save();
+      cctx.lineCap = "round";
+      for (let i = 0; i < constLines.length; i++) {
+        const l = constLines[i];
+        const special = ariesSolved && isAriesEdge(l);
+
+        cctx.strokeStyle = special ? "rgba(255, 130, 185, 0.42)" : "rgba(255, 195, 230, 0.22)";
+        cctx.lineWidth = special ? 9 : 6;
+        cctx.beginPath();
+        cctx.moveTo(l.a.x, l.a.y);
+        cctx.lineTo(l.b.x, l.b.y);
+        cctx.stroke();
+
+        cctx.strokeStyle = special ? "rgba(255, 230, 242, 0.98)" : "rgba(255, 235, 248, 0.88)";
+        cctx.lineWidth = special ? 2.2 : 1.6;
+        cctx.beginPath();
+        cctx.moveTo(l.a.x, l.a.y);
+        cctx.lineTo(l.b.x, l.b.y);
+        cctx.stroke();
+      }
+
+      if (selectedNode && hoverPos && !addStarMode) {
+        cctx.setLineDash([5, 6]);
+        cctx.strokeStyle = "rgba(255, 210, 238, 0.45)";
+        cctx.lineWidth = 1.2;
+        cctx.beginPath();
+        cctx.moveTo(selectedNode.x, selectedNode.y);
+        cctx.lineTo(hoverPos.x, hoverPos.y);
+        cctx.stroke();
+        cctx.setLineDash([]);
+      }
+      cctx.restore();
+
+      for (let i = 0; i < constNodes.length; i++) {
+        const n = constNodes[i];
+        const pulse = 0.85 + 0.25 * Math.sin(constTime * 0.04 + n.phase);
+        const isSel = selectedNode === n;
+        const hintGlow = n.isAries && pulsingHint;
+        const solvedGlow = n.isAries && ariesSolved;
+
+        const haloRadius = n.r * (hintGlow ? 9.5 + Math.sin(constTime * 0.22) * 2.5 : isSel || solvedGlow ? 7.2 : 4.2);
+        const halo = cctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloRadius);
+
+        if (hintGlow || solvedGlow) {
+          halo.addColorStop(0, "rgba(255, 150, 200, 0.95)");
+          halo.addColorStop(0.45, "rgba(220, 85, 145, 0.4)");
+          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        } else if (n.isAries) {
+          halo.addColorStop(0, isSel ? "rgba(255, 175, 215, 0.92)" : "rgba(255, 185, 210, 0.62)");
+          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        } else {
+          halo.addColorStop(0, isSel ? "rgba(255, 180, 225, 0.9)" : "rgba(225, 215, 255, 0.48)");
+          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        }
+
+        cctx.fillStyle = halo;
+        cctx.beginPath();
+        cctx.arc(n.x, n.y, haloRadius, 0, Math.PI * 2);
+        cctx.fill();
+
+        cctx.fillStyle = n.isAries ? "#fff0f6" : "#fff8fc";
+        cctx.beginPath();
+        cctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      constAnimId = requestAnimationFrame(drawConstellationsFrame);
+    }
+
+    function handleConstellationTap(clientX, clientY) {
+      const rect = constCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      if (addStarMode) {
+        const newNode = { x, y, r: 3, phase: Math.random() * Math.PI * 2, isAries: false };
+        constNodes.push(newNode);
+        if (selectedNode) constLines.push({ a: selectedNode, b: newNode });
+        selectedNode = newNode;
+        return;
+      }
+
+      let nearest = null;
+      let minDist = 34;
+      for (let i = 0; i < constNodes.length; i++) {
+        const d = Math.hypot(constNodes[i].x - x, constNodes[i].y - y);
+        if (d < minDist) {
+          minDist = d;
+          nearest = constNodes[i];
+        }
+      }
+
+      if (!nearest) {
+        selectedNode = null;
+        return;
+      }
+
+      if (selectedNode && selectedNode !== nearest) {
+        const exists = constLines.some(
+          (l) => (l.a === selectedNode && l.b === nearest) || (l.a === nearest && l.b === selectedNode)
+        );
+        if (!exists) {
+          constLines.push({ a: selectedNode, b: nearest });
+          checkAriesPuzzle();
+        }
+      }
+      selectedNode = nearest;
+    }
+
+    constCanvas.addEventListener("pointerdown", (e) => {
+      if (!constActive) return;
+      handleConstellationTap(e.clientX, e.clientY);
+    });
+
+    constCanvas.addEventListener("pointermove", (e) => {
+      if (!constActive) return;
+      const rect = constCanvas.getBoundingClientRect();
+      hoverPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    });
+
+    function saveConstellationPng() {
+      const temp = document.createElement("canvas");
+      temp.width = constCanvas.width;
+      temp.height = constCanvas.height;
+      const tg = temp.getContext("2d");
+      tg.drawImage(constCanvas, 0, 0);
+
+      const title = constNameInput.value.trim();
+      if (title) {
+        tg.save();
+        tg.scale(cdpr, cdpr);
+        tg.font = 'italic 28px "Playfair Display", Georgia, serif';
+        tg.fillStyle = "rgba(255, 240, 248, 0.9)";
+        tg.textAlign = "center";
+        tg.shadowColor = "rgba(215, 110, 175, 0.8)";
+        tg.shadowBlur = 16;
+        tg.fillText(title, cw / 2, ch - 42);
+        tg.restore();
+      }
+
+      const link = document.createElement("a");
+      link.download = (title || "constelatie").replace(/[^a-z0-9_-]+/gi, "_") + ".png";
+      link.href = temp.toDataURL("image/png");
+      link.click();
+    }
+
+    function openConstellations() {
+      closeBookStage(); closeCats(); closeLilies();
+      resizeConstellations();
+      if (constNodes.length === 0) resetConstellationSky();
+      constActive = true;
+      constOverlay.classList.add("active");
+      drawConstellationsFrame();
+    }
+
+    function closeConstellations() {
+      constActive = false;
+      toggleConstHint(false);
+      closeAriesReward();
+      constOverlay.classList.remove("active");
+      cancelAnimationFrame(constAnimId);
+    }
+
+    window.addEventListener("resize", () => {
+      if (bookIsOpen) renderPages(currentPage, 1, true);
+      if (galaxyActive) resizeGalaxy();
+      if (constActive) resizeConstellations();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!introDismissed) {
+        if (e.key === "Enter" || e.key === " ") enterMainSite();
+        return;
+      }
+      if (galaxyActive) { if (e.key === "Escape") closeGalaxy(); return; }
+      if (constActive) {
+        if (e.key === "Escape") {
+          if (ariesRewardEl.classList.contains("visible")) closeAriesReward();
+          else if (constHintBox.classList.contains("visible")) toggleConstHint(false);
+          else closeConstellations();
+        }
+        return;
+      }
+      if (catsActive) { if (e.key === "Escape") closeCats(); return; }
+      if (liliesActive) { if (e.key === "Escape") closeLilies(); return; }
+      if (bookStageActive) {
+        if (e.key === "Escape") closeBookStage();
+        if (bookIsOpen && e.key === "ArrowRight") changePage(1);
+        if (bookIsOpen && e.key === "ArrowLeft") changePage(-1);
+      }
+    });
+
+    document.getElementById("moon").addEventListener("click", () => {
+      document.getElementById("moon-note").classList.toggle("visible");
+    });
+
+    const pContainer = document.getElementById("particles");
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      const s = Math.random() * 4 + 2;
+      p.style.width = `${s}px`;
+      p.style.height = `${s}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${Math.random() * 10 + 10}s`;
+      p.style.animationDelay = `${Math.random() * 10}s`;
+      pContainer.appendChild(p);
+    }
+
+    /* ===== GALAXIE 3D REALISTA (DEEP SPACE ENGINE) ===== */
+    const galaxyOverlay = document.getElementById("galaxy-overlay");
+    const canvas = document.getElementById("galaxy-canvas");
+    const ctx = canvas.getContext("2d");
+    const msgLayer = document.getElementById("galaxy-messages");
+    const soundBtn = document.getElementById("sound-toggle");
+
+    let galaxyActive = false;
+    let animFrameId = null;
+    let msgIntervalId = null;
+    let msgIndex = 0;
+    let w = 0, h = 0, dpr = 1;
+    let baseSpeed = 4.2;
+    let currentSpeed = 4.2;
+    let boosting = false;
+    let warpFactor = 0;
+    let offsetX = 0, offsetY = 0;
+    let targetOffsetX = 0, targetOffsetY = 0;
+    let time = 0;
+
+    const DEPTH = 2200;
+    const STAR_COUNT = 920;
+    const BG_STAR_COUNT = 340;
+    const PLANET_COUNT = 4;
+    const SPIRAL_COUNT = 3;
+    const NEBULA_COUNT = 6;
+
+    const bgStars = [];
+    const stars = [];
+    const planets = [];
+    const spirals = [];
+    const nebulae = [];
+    const comets = [];
+
+    // Culori spectrale reale ale stelelor (O, B, A, F, G, K, M)
+    const starPalette = [
+      { r: 175, g: 205, b: 255 }, // B - albastrui
+      { r: 215, g: 230, b: 255 }, // A - alb-albastrui
+      { r: 250, g: 250, b: 255 }, // F - alb pur
+      { r: 255, g: 244, b: 228 }, // G - alb cald (ca Soarele)
+      { r: 255, g: 220, b: 185 }, // K - auriu pal
+      { r: 255, g: 196, b: 162 }  // M - portocaliu discret
+    ];
+
+    const nebulaColors = [
+      "rgba(58, 86, 148, 0.14)",  // praf albastru de reflexie
+      "rgba(128, 52, 82, 0.12)",  // hidrogen-alfa visiniu discret
+      "rgba(42, 92, 118, 0.11)",  // oxigen ionizat teal
+      "rgba(135, 96, 62, 0.09)",  // praf cosmic auriu
+      "rgba(72, 54, 128, 0.11)"   // indigo profund
+    ];
+
+    let milkyWaySprite = null;
+    const spiralSprites = [];
+    const planetSprites = [];
+
+    function buildMilkyWaySprite() {
+      const c = document.createElement("canvas");
+      c.width = 1200; c.height = 600;
+      const g = c.getContext("2d");
+
+      // Norul exterior albastrui-indigo
+      g.save();
+      g.translate(600, 300);
+      g.scale(1.25, 0.44);
+      const outer = g.createRadialGradient(0, 0, 20, 0, 0, 480);
+      outer.addColorStop(0, "rgba(255, 224, 190, 0.24)");
+      outer.addColorStop(0.24, "rgba(145, 125, 165, 0.16)");
+      outer.addColorStop(0.55, "rgba(48, 72, 125, 0.11)");
+      outer.addColorStop(0.82, "rgba(18, 28, 58, 0.04)");
+      outer.addColorStop(1, "rgba(0, 0, 0, 0)");
+      g.fillStyle = outer;
+      g.beginPath();
+      g.arc(0, 0, 480, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+
+      // Nori organici de praf luminos de-a lungul benzii
+      for (let i = 0; i < 48; i++) {
+        const t = (Math.random() - 0.5) * 2;
+        const x = 600 + t * 470;
+        const y = 300 + Math.sin(t * 2.4) * 26 + (Math.random() - 0.5) * 85 * (1 - Math.abs(t) * 0.4);
+        const rad = 45 + Math.random() * 95;
+        const cg = g.createRadialGradient(x, y, 0, x, y, rad);
+        if (Math.abs(t) < 0.35) {
+          cg.addColorStop(0, "rgba(255, 215, 172, 0.09)");
+        } else if (i % 4 === 0) {
+          cg.addColorStop(0, "rgba(165, 78, 108, 0.06)");
+        } else {
+          cg.addColorStop(0, "rgba(120, 155, 225, 0.07)");
+        }
+        cg.addColorStop(1, "rgba(0, 0, 0, 0)");
+        g.fillStyle = cg;
+        g.beginPath();
+        g.arc(x, y, rad, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      // Mii de stele minuscule in banda Caii Lactee
+      for (let i = 0; i < 1600; i++) {
+        const t = (Math.random() - 0.5) * 2;
+        const spread = (Math.random() + Math.random() - 1) * 115 * (1 - Math.abs(t) * 0.45);
+        const x = 600 + t * 530;
+        const y = 300 + spread + Math.sin(t * 2.4) * 24;
+        const size = Math.random() * 1.15 + 0.25;
+        const a = (1 - Math.abs(t) * 0.72) * (Math.random() * 0.5 + 0.12);
+        const col = starPalette[Math.floor(Math.random() * starPalette.length)];
+        g.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${a})`;
+        g.beginPath();
+        g.arc(x, y, size, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      // Benzi intunecate de praf cosmic (Great Rift)
+      g.save();
+      g.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < 24; i++) {
+        const t = (Math.random() - 0.5) * 1.7;
+        const x = 600 + t * 440;
+        const y = 300 + Math.sin(t * 2.4) * 22 + (Math.random() - 0.5) * 26;
+        const rx = 38 + Math.random() * 75;
+        const ry = 10 + Math.random() * 20;
+        g.save();
+        g.translate(x, y);
+        g.rotate((Math.random() - 0.5) * 0.45);
+        g.scale(1, ry / rx);
+        const dg = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+        dg.addColorStop(0, "rgba(0, 0, 0, 0.52)");
+        dg.addColorStop(1, "rgba(0, 0, 0, 0)");
+        g.fillStyle = dg;
+        g.beginPath();
+        g.arc(0, 0, rx, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+      g.restore();
+
+      return c;
+    }
+
+    function buildSpiralSprite(coreCol, armCol) {
+      const c = document.createElement("canvas");
+      c.width = 300; c.height = 300;
+      const g = c.getContext("2d");
+      const cx = 150, cy = 150;
+
+      const core = g.createRadialGradient(cx, cy, 1, cx, cy, 115);
+      core.addColorStop(0, "rgba(255, 248, 236, 0.96)");
+      core.addColorStop(0.14, coreCol);
+      core.addColorStop(0.45, armCol);
+      core.addColorStop(1, "rgba(0, 0, 0, 0)");
+      g.fillStyle = core;
+      g.beginPath();
+      g.arc(cx, cy, 115, 0, Math.PI * 2);
+      g.fill();
+
+      for (let arm = 0; arm < 2; arm++) {
+        const baseAngle = arm * Math.PI;
+        for (let i = 0; i < 240; i++) {
+          const t = i / 240;
+          const dist = Math.pow(t, 0.9) * 130;
+          const angle = baseAngle + t * 5.1 + (Math.random() - 0.5) * (0.28 + t * 0.35);
+          const x = cx + Math.cos(angle) * dist;
+          const y = cy + Math.sin(angle) * dist;
+          const alpha = (1 - t * 0.88) * (Math.random() * 0.62 + 0.18);
+          const r = Math.random() * 1.4 + 0.35;
+          g.fillStyle = Math.random() > 0.25
+            ? `rgba(215, 230, 255, ${alpha})`
+            : `rgba(255, 210, 225, ${alpha * 0.8})`;
+          g.beginPath();
+          g.arc(x, y, r, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+      return c;
+    }
+
+    function buildPlanetSprite(config) {
+      const c = document.createElement("canvas");
+      const size = 256;
+      c.width = size; c.height = size;
+      const g = c.getContext("2d");
+      const r = size / 2;
+
+      g.save();
+      g.beginPath();
+      g.arc(r, r, r - 2, 0, Math.PI * 2);
+      g.clip();
+
+      // Baza planetei
+      const baseGrad = g.createLinearGradient(0, 0, 0, size);
+      config.bands.forEach((b) => baseGrad.addColorStop(b.stop, b.col));
+      g.fillStyle = baseGrad;
+      g.fillRect(0, 0, size, size);
+
+      // Benzi atmosferice valurite si turbulenta subtila
+      for (let i = 0; i < 36; i++) {
+        const y = (i / 36) * size;
+        const bh = 3 + Math.random() * 10;
+        g.fillStyle = i % 2 === 0 ? config.streakA : config.streakB;
+        g.beginPath();
+        g.moveTo(0, y);
+        for (let x = 0; x <= size; x += 16) {
+          const wave = Math.sin(x * 0.04 + i * 1.3) * 3.5;
+          g.lineTo(x, y + wave);
+        }
+        g.lineTo(size, y + bh);
+        g.lineTo(0, y + bh);
+        g.closePath();
+        g.fill();
+      }
+
+      // Furtuna discreta (pentru gigante gazoase)
+      if (config.storm) {
+        const sx = r * 0.85, sy = r * 1.18;
+        const st = g.createRadialGradient(sx, sy, 2, sx, sy, 22);
+        st.addColorStop(0, config.storm);
+        st.addColorStop(1, "rgba(0,0,0,0)");
+        g.save();
+        g.translate(sx, sy);
+        g.scale(1.5, 0.75);
+        g.fillStyle = st;
+        g.beginPath();
+        g.arc(0, 0, 18, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+
+      // Iluminare 3D realista (parte luminata + umbra profunda pe spate)
+      const light = g.createRadialGradient(r * 0.62, r * 0.58, r * 0.08, r, r, r * 1.15);
+      light.addColorStop(0, "rgba(255, 252, 245, 0.24)");
+      light.addColorStop(0.5, "rgba(0, 0, 0, 0)");
+      light.addColorStop(0.82, "rgba(2, 4, 10, 0.68)");
+      light.addColorStop(1, "rgba(1, 2, 6, 0.94)");
+      g.fillStyle = light;
+      g.fillRect(0, 0, size, size);
+
+      // Umbra laterala de terminator
+      const term = g.createRadialGradient(r * 1.48, r * 1.35, r * 0.15, r * 1.32, r * 1.22, r * 1.32);
+      term.addColorStop(0, "rgba(1, 2, 6, 0.92)");
+      term.addColorStop(0.58, "rgba(1, 2, 6, 0.55)");
+      term.addColorStop(1, "rgba(1, 2, 6, 0)");
+      g.fillStyle = term;
+      g.fillRect(0, 0, size, size);
+
+      // Rim atmosferic (Fresnel scattering)
+      const rim = g.createRadialGradient(r * 0.82, r * 0.82, r * 0.82, r, r, r);
+      rim.addColorStop(0, "rgba(255,255,255,0)");
+      rim.addColorStop(0.86, "rgba(255,255,255,0)");
+      rim.addColorStop(1, config.atmo);
+      g.fillStyle = rim;
+      g.beginPath();
+      g.arc(r, r, r - 2, 0, Math.PI * 2);
+      g.fill();
+
+      g.restore();
+      return c;
+    }
+
+    function ensureSprites() {
+      if (!milkyWaySprite) milkyWaySprite = buildMilkyWaySprite();
+      if (spiralSprites.length === 0) {
+        spiralSprites.push(buildSpiralSprite("rgba(255, 222, 185, 0.42)", "rgba(95, 130, 195, 0.14)"));
+        spiralSprites.push(buildSpiralSprite("rgba(240, 225, 255, 0.36)", "rgba(85, 115, 185, 0.13)"));
+      }
+      if (planetSprites.length === 0) {
+        // 1. Stil Saturn (auriu-crem cu inele reale)
+        planetSprites.push({
+          img: buildPlanetSprite({
+            bands: [
+              { stop: 0, col: "#9e886c" }, { stop: 0.25, col: "#d9c3a3" },
+              { stop: 0.5, col: "#b59b78" }, { stop: 0.75, col: "#cbb594" }, { stop: 1, col: "#6e5a44" }
+            ],
+            streakA: "rgba(255, 244, 222, 0.09)", streakB: "rgba(75, 55, 35, 0.1)",
+            atmo: "rgba(235, 212, 178, 0.45)", storm: null
+          }),
+          atmo: "rgba(235, 212, 178, 0.3)",
+          ringA: "rgba(222, 204, 176, 0.44)", ringB: "rgba(175, 152, 124, 0.24)",
+          allowRing: true
+        });
+        // 2. Stil Neptun (gigant de gheata albastru profund)
+        planetSprites.push({
+          img: buildPlanetSprite({
+            bands: [
+              { stop: 0, col: "#1e3f73" }, { stop: 0.35, col: "#3c6db0" },
+              { stop: 0.65, col: "#29528f" }, { stop: 1, col: "#102345" }
+            ],
+            streakA: "rgba(175, 220, 255, 0.1)", streakB: "rgba(12, 28, 64, 0.12)",
+            atmo: "rgba(115, 185, 255, 0.55)", storm: "rgba(20, 40, 85, 0.45)"
+          }),
+          atmo: "rgba(115, 185, 255, 0.35)",
+          ringA: null, ringB: null, allowRing: false
+        });
+        // 3. Exoplaneta aramie / Marte
+        planetSprites.push({
+          img: buildPlanetSprite({
+            bands: [
+              { stop: 0, col: "#6b3228" }, { stop: 0.4, col: "#a85a46" },
+              { stop: 0.72, col: "#7d3d30" }, { stop: 1, col: "#381814" }
+            ],
+            streakA: "rgba(240, 178, 152, 0.09)", streakB: "rgba(52, 18, 14, 0.12)",
+            atmo: "rgba(235, 145, 115, 0.42)", storm: "rgba(185, 95, 72, 0.32)"
+          }),
+          atmo: "rgba(235, 145, 115, 0.26)",
+          ringA: null, ringB: null, allowRing: false
+        });
+        // 4. Gigant cosmic intunecat (obsidian-argintiu)
+        planetSprites.push({
+          img: buildPlanetSprite({
+            bands: [
+              { stop: 0, col: "#2e2838" }, { stop: 0.35, col: "#594f69" },
+              { stop: 0.7, col: "#3c344a" }, { stop: 1, col: "#16121d" }
+            ],
+            streakA: "rgba(215, 205, 235, 0.08)", streakB: "rgba(18, 14, 28, 0.14)",
+            atmo: "rgba(195, 175, 225, 0.42)", storm: null
+          }),
+          atmo: "rgba(195, 175, 225, 0.25)",
+          ringA: "rgba(205, 195, 220, 0.34)", ringB: "rgba(145, 130, 165, 0.18)",
+          allowRing: true
+        });
+      }
+    }
+
+    function resizeGalaxy() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createBgStar() {
+      return {
+        x: Math.random(), y: Math.random(),
+        r: Math.random() * 1.15 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.006,
+        color: starPalette[Math.floor(Math.random() * starPalette.length)]
+      };
+    }
+
+    function createStar(randomZ = true) {
+      const z = randomZ ? Math.random() * DEPTH + 10 : DEPTH;
+      return {
+        x: (Math.random() - 0.5) * 3400,
+        y: (Math.random() - 0.5) * 3400,
+        z, prevZ: z,
+        size: Math.random() * 1.35 + 0.4,
+        hasSpike: Math.random() < 0.055,
+        color: starPalette[Math.floor(Math.random() * starPalette.length)]
+      };
+    }
+
+    function createPlanet(randomZ = true) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 420 + Math.random() * 1150;
+      const preset = planetSprites[Math.floor(Math.random() * planetSprites.length)];
+      return {
+        x: Math.cos(angle) * dist,
+        y: Math.sin(angle) * dist,
+        z: randomZ ? Math.random() * DEPTH + 450 : DEPTH + 350 + Math.random() * 600,
+        size: 38 + Math.random() * 68,
+        preset,
+        hasRing: preset.allowRing && Math.random() > 0.25,
+        ringTilt: (Math.random() - 0.5) * 0.65,
+        hasMoon: Math.random() > 0.4,
+        moonAngle: Math.random() * Math.PI * 2,
+        moonSpeed: (Math.random() * 0.012 + 0.006) * (Math.random() > 0.5 ? 1 : -1)
+      };
+    }
+
+    function createSpiral(randomZ = true) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 480 + Math.random() * 1200;
+      return {
+        x: Math.cos(angle) * dist,
+        y: Math.sin(angle) * dist,
+        z: randomZ ? Math.random() * DEPTH + 600 : DEPTH + 600,
+        size: 150 + Math.random() * 170,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() * 0.002 + 0.0008) * (Math.random() > 0.5 ? 1 : -1),
+        tilt: 0.35 + Math.random() * 0.32,
+        sprite: spiralSprites[Math.floor(Math.random() * spiralSprites.length)]
+      };
+    }
+
+    function createNebula(randomZ = true) {
+      return {
+        x: (Math.random() - 0.5) * 2400,
+        y: (Math.random() - 0.5) * 1700,
+        z: randomZ ? Math.random() * DEPTH + 350 : DEPTH + 450,
+        size: 340 + Math.random() * 380,
+        color: nebulaColors[Math.floor(Math.random() * nebulaColors.length)]
+      };
+    }
+
+    function spawnComet() {
+      const fromLeft = Math.random() > 0.5;
+      comets.push({
+        x: fromLeft ? -40 : w + 40,
+        y: Math.random() * h * 0.5,
+        vx: (fromLeft ? 1 : -1) * (15 + Math.random() * 12),
+        vy: 5 + Math.random() * 6,
+        life: 1,
+        len: 75 + Math.random() * 90
+      });
+    }
+
+    function initGalaxyEntities() {
+      ensureSprites();
+      bgStars.length = 0; stars.length = 0; planets.length = 0; spirals.length = 0; nebulae.length = 0; comets.length = 0;
+      for (let i = 0; i < BG_STAR_COUNT; i++) bgStars.push(createBgStar());
+      for (let i = 0; i < STAR_COUNT; i++) stars.push(createStar(true));
+      for (let i = 0; i < PLANET_COUNT; i++) planets.push(createPlanet(true));
+      for (let i = 0; i < SPIRAL_COUNT; i++) spirals.push(createSpiral(true));
+      for (let i = 0; i < NEBULA_COUNT; i++) nebulae.push(createNebula(true));
+    }
+
+    function drawPlanet(p, cx, cy, focal) {
+      const scale = focal / p.z;
+      const sx = cx + p.x * scale;
+      const sy = cy + p.y * scale;
+      const r = p.size * scale;
+      if (r < 1.2 || sx + r * 3 < 0 || sx - r * 3 > w || sy + r * 3 < 0 || sy - r * 3 > h) return;
+
+      const alpha = Math.min(1, (DEPTH - p.z) / 480);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(sx, sy);
+
+      // Inele (jumatatea din spate)
+      if (p.hasRing) {
+        ctx.save();
+        ctx.rotate(p.ringTilt);
+        ctx.strokeStyle = p.preset.ringB;
+        ctx.lineWidth = Math.max(1.8, r * 0.24);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 2.12, r * 0.44, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = p.preset.ringA;
+        ctx.lineWidth = Math.max(1.2, r * 0.16);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 1.68, r * 0.34, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Halo atmosferic subtil
+      const glow = ctx.createRadialGradient(0, 0, r * 0.9, 0, 0, r * 1.38);
+      glow.addColorStop(0, p.preset.atmo);
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Corpul planetei pre-randat
+      ctx.drawImage(p.preset.img, -r, -r, r * 2, r * 2);
+
+      // Inele (jumatatea din fata)
+      if (p.hasRing) {
+        ctx.save();
+        ctx.rotate(p.ringTilt);
+        ctx.strokeStyle = p.preset.ringB;
+        ctx.lineWidth = Math.max(1.8, r * 0.24);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 2.12, r * 0.44, 0, 0, Math.PI);
+        ctx.stroke();
+
+        ctx.strokeStyle = p.preset.ringA;
+        ctx.lineWidth = Math.max(1.2, r * 0.16);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 1.68, r * 0.34, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Luna pe orbita
+      if (p.hasMoon && r > 12) {
+        p.moonAngle += p.moonSpeed;
+        const mx = Math.cos(p.moonAngle) * r * 1.75;
+        const my = Math.sin(p.moonAngle) * r * 0.48;
+        const mr = Math.max(1.8, r * 0.12);
+        const mGrad = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+        mGrad.addColorStop(0, "#f5f2ee");
+        mGrad.addColorStop(0.6, "#9e9896");
+        mGrad.addColorStop(1, "#121014");
+        ctx.fillStyle = mGrad;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawDiffractionSpike(x, y, size, color, alpha) {
+      const len = size * 6.5;
+      ctx.save();
+      ctx.strokeStyle = `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha * 0.42})`;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(x - len, y);
+      ctx.lineTo(x + len, y);
+      ctx.moveTo(x, y - len);
+      ctx.lineTo(x, y + len);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawWarpLines(cx, cy) {
+      if (warpFactor < 0.05) return;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const count = 26;
+      const maxR = Math.hypot(w, h) * 0.72;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2 + Math.sin(time * 0.02 + i) * 0.04;
+        const inner = maxR * (0.48 + ((time * 0.04 + i * 0.37) % 0.35));
+        const outer = inner + 115 * warpFactor;
+        ctx.strokeStyle = i % 2 === 0
+          ? `rgba(180, 210, 255, ${0.15 * warpFactor})`
+          : `rgba(245, 225, 255, ${0.12 * warpFactor})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+        ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function animateGalaxy() {
+      if (!galaxyActive) return;
+      time++;
+
+      const targetSpeed = boosting ? 48 : baseSpeed;
+      currentSpeed += (targetSpeed - currentSpeed) * 0.06;
+      warpFactor += ((boosting ? 1 : 0) - warpFactor) * 0.06;
+      offsetX += (targetOffsetX - offsetX) * 0.045;
+      offsetY += (targetOffsetY - offsetY) * 0.045;
+
+      // Fundal cosmic profund, natural
+      const bgGrad = ctx.createRadialGradient(
+        w * 0.5 + offsetX * 0.2, h * 0.5 + offsetY * 0.2, 0,
+        w * 0.5, h * 0.5, Math.max(w, h) * 0.85
+      );
+      bgGrad.addColorStop(0, "#050711");
+      bgGrad.addColorStop(0.55, "#020308");
+      bgGrad.addColorStop(1, "#000103");
+      ctx.globalAlpha = boosting ? 0.36 : 0.72;
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalAlpha = 1;
+
+      const cx = w / 2 + offsetX;
+      const cy = h / 2 + offsetY;
+      const focal = Math.min(w, h) * (0.62 - warpFactor * 0.09);
+
+      // Calea Lactee pe diagonala
+      ctx.save();
+      ctx.translate(w / 2 + offsetX * 0.14, h / 2 + offsetY * 0.14);
+      ctx.rotate(-0.42 + Math.sin(time * 0.0006) * 0.025);
+      const mwScale = Math.max(w, h) / 760;
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = 0.88;
+      ctx.drawImage(milkyWaySprite, -600 * mwScale, -300 * mwScale, 1200 * mwScale, 600 * mwScale);
+      ctx.restore();
+
+      // Stele indepartate care clipesc discret
+      for (let i = 0; i < bgStars.length; i++) {
+        const b = bgStars[i];
+        const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(time * b.speed + b.phase));
+        const bx = (b.x * w + offsetX * 0.08 + w) % w;
+        const by = (b.y * h + offsetY * 0.08 + h) % h;
+        ctx.fillStyle = `rgba(${b.color.r}, ${b.color.g}, ${b.color.b}, ${tw * 0.62})`;
+        ctx.beginPath();
+        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Nebuloase discrete de fundal
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < nebulae.length; i++) {
+        const n = nebulae[i];
+        n.z -= currentSpeed * 0.25;
+        if (n.z <= 90) { Object.assign(n, createNebula(false)); continue; }
+        const sc = focal / n.z;
+        const nx = cx + n.x * sc;
+        const ny = cy + n.y * sc;
+        const nr = n.size * sc;
+        if (nx + nr < 0 || nx - nr > w || ny + nr < 0 || ny - nr > h) continue;
+        const fade = Math.min(1, (DEPTH - n.z) / 550) * Math.min(1, (n.z - 90) / 300);
+        const ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+        ng.addColorStop(0, n.color);
+        ng.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.globalAlpha = fade;
+        ctx.fillStyle = ng;
+        ctx.beginPath();
+        ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Galaxii spirala indepartate
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < spirals.length; i++) {
+        const sp = spirals[i];
+        sp.z -= currentSpeed * 0.2;
+        sp.rot += sp.rotSpeed;
+        if (sp.z <= 140) { Object.assign(sp, createSpiral(false)); continue; }
+        const sc = focal / sp.z;
+        const sx = cx + sp.x * sc;
+        const sy = cy + sp.y * sc;
+        const sr = sp.size * sc;
+        if (sx + sr < 0 || sx - sr > w || sy + sr < 0 || sy - sr > h) continue;
+        const alpha = Math.min(0.75, (DEPTH - sp.z) / 650) * Math.min(1, (sp.z - 140) / 260);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(sx, sy);
+        ctx.scale(1, sp.tilt);
+        ctx.rotate(sp.rot);
+        ctx.drawImage(sp.sprite, -sr, -sr, sr * 2, sr * 2);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Campul principal de stele 3D
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.prevZ = s.z;
+        s.z -= currentSpeed;
+        if (s.z <= 4) { Object.assign(s, createStar(false)); continue; }
+
+        const sx = cx + (s.x / s.z) * focal;
+        const sy = cy + (s.y / s.z) * focal;
+        if (sx < -60 || sx > w + 60 || sy < -60 || sy > h + 60) continue;
+
+        const bright = Math.min(1, (1 - s.z / DEPTH) * 1.2);
+        const radius = Math.max(0.45, s.size * bright);
+
+        if (warpFactor > 0.08) {
+          const trailZ = Math.min(DEPTH, s.prevZ + currentSpeed * (0.6 + warpFactor * 2.4));
+          const px = cx + (s.x / trailZ) * focal;
+          const py = cy + (s.y / trailZ) * focal;
+          ctx.strokeStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${bright})`;
+          ctx.lineWidth = radius * (1 + warpFactor * 0.6);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${bright})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (bright > 0.68) {
+            ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${bright * 0.18})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, radius * 2.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (s.hasSpike && bright > 0.78) {
+              drawDiffractionSpike(sx, sy, radius, s.color, bright);
+            }
+          }
+        }
+      }
+
+      // Stele cazatoare / meteori
+      if (Math.random() < 0.008) spawnComet();
+      for (let i = comets.length - 1; i >= 0; i--) {
+        const cm = comets[i];
+        cm.x += cm.vx; cm.y += cm.vy; cm.life -= 0.02;
+        if (cm.life <= 0) { comets.splice(i, 1); continue; }
+        const mag = Math.hypot(cm.vx, cm.vy);
+        const tx = cm.x - (cm.vx / mag) * cm.len;
+        const ty = cm.y - (cm.vy / mag) * cm.len;
+        const cg = ctx.createLinearGradient(cm.x, cm.y, tx, ty);
+        cg.addColorStop(0, `rgba(255, 255, 255, ${cm.life})`);
+        cg.addColorStop(0.25, `rgba(195, 220, 255, ${cm.life * 0.5})`);
+        cg.addColorStop(1, "rgba(100, 140, 220, 0)");
+        ctx.strokeStyle = cg;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cm.x, cm.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+      }
+
+      // Planete 3D
+      planets.sort((a, b) => b.z - a.z);
+      for (let i = 0; i < planets.length; i++) {
+        const p = planets[i];
+        p.z -= currentSpeed * 0.34;
+        if (p.z <= 55) { Object.assign(p, createPlanet(false)); continue; }
+        drawPlanet(p, cx, cy, focal);
+      }
+
+      drawWarpLines(cx, cy);
+      animFrameId = requestAnimationFrame(animateGalaxy);
+    }
+
+    function spawnGalaxyMessage() {
+      if (!galaxyActive || galaxyMessages.length === 0) return;
+      const el = document.createElement("div");
+      el.className = "galaxy-msg";
+      el.textContent = galaxyMessages[msgIndex % galaxyMessages.length];
+      msgIndex++;
+      el.style.setProperty("--mx", `${(Math.random() - 0.5) * 16}vw`);
+      el.style.setProperty("--my", `${(Math.random() - 0.5) * 20}vh`);
+      msgLayer.appendChild(el);
+      setTimeout(() => el.remove(), 6300);
+    }
+
+    let audioCtx = null;
+    let masterGain = null;
+    let soundEnabled = true;
+
+    function startSpaceAudio() {
+      if (!soundEnabled) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 420;
+
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.12;
+        lfoGain.gain.value = 180;
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+        lfo.start();
+
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        [65.41, 98.0, 146.83, 196.0, 246.94].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = idx < 2 ? "sine" : "triangle";
+          osc.frequency.value = f;
+          osc.detune.value = (idx - 2) * 5;
+          g.gain.value = idx < 2 ? 0.18 : 0.07;
+          osc.connect(g);
+          g.connect(filter);
+          osc.start();
+        });
+      }
+
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setTargetAtTime(0.16, audioCtx.currentTime, 0.9);
+    }
+
+    function stopSpaceAudio() {
+      if (audioCtx && masterGain) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+      }
+    }
+
+    function toggleSpaceAudio() {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "Sunet: On" : "Sunet: Off";
+      if (soundEnabled && galaxyActive) startSpaceAudio();
+      else stopSpaceAudio();
+    }
+
+    function openGalaxy() {
+      closeBookStage(); closeCats(); closeLilies(); closeConstellations();
+      resizeGalaxy();
+      initGalaxyEntities();
+      galaxyActive = true;
+      galaxyOverlay.classList.add("active");
+      ctx.fillStyle = "#010205";
+      ctx.fillRect(0, 0, w, h);
+
+      startSpaceAudio();
+      animateGalaxy();
+
+      setTimeout(spawnGalaxyMessage, 1400);
+      msgIntervalId = setInterval(spawnGalaxyMessage, 5200);
+    }
+
+    function closeGalaxy() {
+      galaxyActive = false;
+      boosting = false;
+      warpFactor = 0;
+      galaxyOverlay.classList.remove("active");
+      stopSpaceAudio();
+      cancelAnimationFrame(animFrameId);
+      clearInterval(msgIntervalId);
+      msgLayer.innerHTML = "";
+    }
+
+    galaxyOverlay.addEventListener("mousemove", (e) => {
+      targetOffsetX = (w / 2 - e.clientX) * 0.2;
+      targetOffsetY = (h / 2 - e.clientY) * 0.2;
+    });
+
+    galaxyOverlay.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".galaxy-controls")) return;
+      boosting = true;
+    });
+    window.addEventListener("mouseup", () => { boosting = false; });
+
+    galaxyOverlay.addEventListener("touchstart", (e) => {
+      if (e.target.closest(".galaxy-controls")) return;
+      boosting = true;
+      if (e.touches[0]) {
+        targetOffsetX = (w / 2 - e.touches[0].clientX) * 0.24;
+        targetOffsetY = (h / 2 - e.touches[0].clientY) * 0.24;
+      }
+    }, { passive: true });
+
+    galaxyOverlay.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) {
+        targetOffsetX = (w / 2 - e.touches[0].clientX) * 0.24;
+        targetOffsetY = (h / 2 - e.touches[0].clientY) * 0.24;
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => { boosting = false; });
+if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+</script>
+</body>
+</html>
