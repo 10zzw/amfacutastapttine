@@ -1772,11 +1772,12 @@
     </div>
   </div>
 
+  <!-- FEREASTRA SEPARATA PENTRU PUZZLE 18 STELE + CONSTRUCTIA IN VALURI A CRINILOR -->
   <div id="bouquet-stage" class="modal-stage">
     <button class="stage-close-btn" onclick="closeBouquetStage()">X</button>
     <div class="bouquet-card">
       <div class="bouquet-header">
-        <span class="bouquet-badge" id="bouquet-badge">Idk daca iti plac pazalurile, but here you go</span>
+        <span class="bouquet-badge" id="bouquet-badge">???</span>
         <div class="bouquet-round-pills" id="bouquet-round-pills">
           <span class="round-pill" id="pill-1"></span>
           <span class="round-pill" id="pill-2"></span>
@@ -1791,7 +1792,7 @@
 
       <div class="bouquet-footer">
         <p class="bouquet-note" id="bouquet-note">
-          Urmareste ordinea in care se aprind stelele 
+          Urmareste ordinea in care se aprind stelele...
         </p>
       </div>
     </div>
@@ -1815,9 +1816,9 @@
     </div>
 
     <div class="const-hint-box" id="const-hint-box">
-      <div class="const-hint-title">Un mic secret pe cer</div>
+      <div class="const-hint-title">what would it be?</div>
       <p class="const-hint-text">
-        Printre stelele astea se ascund 4 stele putin mai calde, asezate intr-un arc usor, dar si Carul Mare si Orion. Leaga-le intre ele ca sa vezi ce se intampla
+        Printre stelele astea se ascund 4 stele putin mai calde, asezate intr-un arc usor, dar si Carul Mare si Orion. Leaga-le intre ele ca sa vezi ce se intampla:)
       </p>
       <div class="const-hint-actions">
         <button class="const-mini-btn" onclick="pulseAriesHint()">Da-mi un semn</button>
@@ -1836,7 +1837,7 @@
 
     <div class="const-bottom-bar">
       <input class="const-name-input" id="const-name" type="text" placeholder="Pune un nume constelatiei tale..." maxlength="40" />
-      <div class="const-hint">Apasa pe stele ca sa le legi sau apasa in gol ca sa incepi alta linie</div>
+      <div class="const-hint">Apasa pe stele ca sa le legi • Apasa in gol ca sa incepi alta linie</div>
     </div>
   </div>
 
@@ -2391,7 +2392,7 @@ Ai grija de tine, deea.`
       buildProgress = 0;
       asciiFrame.classList.add("built-mode");
       roundPillsWrap.style.display = "none";
-      bouquetBadgeEl.textContent = "✦ LILIES ✦";
+      bouquetBadgeEl.textContent = "liles";
       bouquetNoteEl.textContent = "Se construieste... 0%";
     }
 
@@ -2405,7 +2406,7 @@ Ai grija de tine, deea.`
       activeHitNode = -1;
       asciiFrame.classList.remove("built-mode");
       roundPillsWrap.style.display = "flex";
-      bouquetBadgeEl.textContent = "✦ STARLIGHT PUZZLE ✦";
+      bouquetBadgeEl.textContent = "??";
       updateRoundPills();
       playPuzzleDemo();
     }
@@ -3852,7 +3853,7 @@ Ai grija de tine, deea.`
           ariesSolved = true;
           toggleConstHint(false);
           if (!constNameInput.value.trim()) {
-            constNameInput.value = "Aries • 12 Aprilie";
+            constNameInput.value = ":D";
           }
           setTimeout(() => ariesRewardEl.classList.add("visible"), 450);
         }
@@ -3970,7 +3971,7 @@ Ai grija de tine, deea.`
       }
       cctx.restore();
 
-      if (ariesSolved) drawConstellationLabel(ariesNodes, "✦ Aries • 12 Aprilie");
+      if (ariesSolved) drawConstellationLabel(ariesNodes, ":D");
       if (ursaSolved) drawConstellationLabel(ursaNodes, "✦ Ursa Major");
       if (orionSolved) drawConstellationLabel(orionNodes, "✦ Orion");
 
