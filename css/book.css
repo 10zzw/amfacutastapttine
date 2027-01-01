@@ -1291,6 +1291,119 @@ body {
   line-height: 1.5;
 }
 
+/* Keepsake vintage envelope photos closing page */
+.page-keepsake {
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 6px;
+}
+
+.keepsake-caption {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.42;
+  color: var(--ink-primary);
+  max-width: 310px;
+  text-align: center;
+}
+
+.keepsake-gallery {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.keepsake-photo {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  padding: 6px;
+  background: #fffdf8;
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(32, 18, 12, 0.24), 0 1px 3px rgba(32, 18, 12, 0.18);
+  cursor: zoom-in;
+  max-width: 92%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.keepsake-photo-0 {
+  transform: rotate(-1.5deg);
+}
+
+.keepsake-photo-1 {
+  transform: rotate(1.3deg);
+}
+
+.keepsake-photo:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 14px 30px rgba(32, 18, 12, 0.32), 0 2px 6px rgba(32, 18, 12, 0.2);
+}
+
+.keepsake-photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 175px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+/* Fullscreen photo lightbox (older-phone safe, no inset shorthand) */
+.photo-lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 6, 6, 0.92);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.photo-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-img {
+  max-width: 94%;
+  max-height: 86%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  border: 5px solid #fffdf8;
+  background: #fffdf8;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 212, 158, 0.45);
+  background: rgba(34, 15, 20, 0.84);
+  color: #f8ebd6;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* ============================================================
    CHAPTERS DRAWER (PARCHMENT INDEX CARD)
    ============================================================ */
@@ -1623,5 +1736,18 @@ body {
   .page-counter {
     font-size: 0.88rem;
     padding: 0 6px;
+  }
+
+  .keepsake-caption {
+    font-size: 0.98rem;
+    max-width: 260px;
+  }
+
+  .keepsake-gallery {
+    gap: 11px;
+  }
+
+  .keepsake-photo img {
+    max-height: 145px;
   }
 }

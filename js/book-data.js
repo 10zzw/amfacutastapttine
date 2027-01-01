@@ -12,6 +12,13 @@ window.BOOK_DATA = {
     dedication: "Pentru Deea",
     exLibris: "Ex Libris · zuzu"
   },
+  keepsake: {
+    caption: "I wrote these two things for you, sper ca o sa le citesti, candva...",
+    photos: [
+      { src: "img/plic-stea.jpg", alt: "Plic vintage cu stea" },
+      { src: "img/plic-trifoi.jpg", alt: "Plic vintage cu trifoi" }
+    ]
+  },
   chapters: [
     {
       title: "Capitolul I",

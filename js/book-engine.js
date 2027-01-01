@@ -51,6 +51,10 @@
   const chaptersList = document.getElementById("chapters-list");
   const drawerClose = document.getElementById("drawer-close");
 
+  const photoLightbox = document.getElementById("photo-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxClose = document.getElementById("lightbox-close");
+
   // Book State
   let bookState = "closed"; // closed | opening | open | closing
   let isMobile = window.innerWidth <= 860;
@@ -373,12 +377,18 @@
     }
 
     if (page.type === "closing") {
+      const ks = DATA.keepsake || { caption: "", photos: [] };
+      const photosHtml = (ks.photos || [])
+        .map((ph, idx) => `
+          <button type="button" class="keepsake-photo keepsake-photo-${idx}" data-photo-src="${escapeHtml(ph.src)}" aria-label="${escapeHtml(ph.alt || "Deschide poza")}">
+            <img src="${escapeHtml(ph.src)}" alt="${escapeHtml(ph.alt || "")}" loading="eager" />
+          </button>
+        `)
+        .join("");
       return `
-        <div class="page-special-closing">
-          <span class="closing-star">✦</span>
-          ${lilySvgMarkup()}
-          <h3 class="closing-heading">Soon...</h3>
-          <p class="closing-note">Cartea rămâne deschisă pentru capitolele care abia urmează.</p>
+        <div class="page-special-closing page-keepsake">
+          <p class="keepsake-caption">${escapeHtml(ks.caption || "")}</p>
+          <div class="keepsake-gallery">${photosHtml}</div>
         </div>
       `;
     }
@@ -460,7 +470,7 @@
       if (right && right.type === "title") {
         pageCounter.textContent = "Titlu";
       } else if (right && right.type === "closing") {
-        pageCounter.textContent = `Sfârșit · ${DATA.displayTotalPages}`;
+        pageCounter.textContent = "Pentru tine";
       } else if (right && right.pageNumber) {
         pageCounter.textContent = `pag. ${right.pageNumber} / ${DATA.displayTotalPages}`;
       }
@@ -476,7 +486,7 @@
       } else if (right && right.type === "title") {
         pageCounter.textContent = "Pagină de titlu";
       } else {
-        pageCounter.textContent = `Soon... · ${DATA.displayTotalPages}`;
+        pageCounter.textContent = "Pentru tine";
       }
     }
 
@@ -867,7 +877,7 @@
 
   bookAssembly.addEventListener("pointerdown", (e) => {
     if (bookState !== "open" || flip.active) return;
-    if (e.target.closest(".silk-ribbon")) return;
+    if (e.target.closest(".silk-ribbon, .keepsake-photo")) return;
 
     const rect = bookAssembly.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
@@ -1046,6 +1056,40 @@
         e.preventDefault();
         turnPrev();
       }
+    }
+  });
+
+  // Keepsake photo click-to-zoom lightbox
+  function closePhotoLightbox() {
+    if (!photoLightbox) return;
+    photoLightbox.classList.remove("open");
+    photoLightbox.setAttribute("aria-hidden", "true");
+  }
+
+  bookAssembly.addEventListener("click", (e) => {
+    const btn = e.target.closest(".keepsake-photo");
+    if (!btn || !photoLightbox || !lightboxImg) return;
+    e.stopPropagation();
+    const src = btn.getAttribute("data-photo-src");
+    if (!src) return;
+    lightboxImg.src = src;
+    const imgEl = btn.querySelector("img");
+    lightboxImg.alt = imgEl ? (imgEl.alt || "") : "";
+    photoLightbox.classList.add("open");
+    photoLightbox.setAttribute("aria-hidden", "false");
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closePhotoLightbox);
+  }
+  if (photoLightbox) {
+    photoLightbox.addEventListener("click", (e) => {
+      if (e.target === photoLightbox) closePhotoLightbox();
+    });
+  }
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && photoLightbox && photoLightbox.classList.contains("open")) {
+      closePhotoLightbox();
     }
   });
 
