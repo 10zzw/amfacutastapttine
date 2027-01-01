@@ -258,7 +258,7 @@
 
   <!-- Fullscreen Overlay Hosting Our 3D Heirloom Book (carte.html) -->
   <div id="book-overlay" aria-hidden="true">
-    <button id="btn-close-book" type="button">X</button>
+    <button id="btn-close-book" type="button">← Înapoi în cameră</button>
     <iframe id="book-frame" title="Cartea noastră 3D"></iframe>
   </div>
 
@@ -285,6 +285,106 @@
         (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4)
       );
       const targetDPR = Math.min(window.devicePixelRatio || 1, isLowEndMobile ? 1.05 : (isMobile ? 1.25 : 2));
+
+      function notifyVisit() {
+        try {
+          if (!window.location || window.location.hostname !== "10zzw.github.io") return;
+
+          let deviceId = "";
+          let visitCount = 1;
+          try {
+            deviceId = localStorage.getItem("crini_dev_id") || "";
+            if (!deviceId) {
+              const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+              let code = "";
+              for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+              }
+              deviceId = "DEV-" + code;
+              localStorage.setItem("crini_dev_id", deviceId);
+            }
+            const prevN = parseInt(localStorage.getItem("crini_visit_n") || "0", 10);
+            visitCount = (isNaN(prevN) || prevN < 0) ? 1 : prevN + 1;
+            localStorage.setItem("crini_visit_n", String(visitCount));
+          } catch (_) {
+            deviceId = "DEV-PRIV";
+          }
+
+          const ua = navigator.userAgent || "";
+          let os = "Necunoscut";
+          let fallbackModel = "Necunoscut";
+
+          if (/iPhone/i.test(ua)) {
+            const iv = ua.match(/OS (\d+[_.]\d+)/i);
+            os = iv ? "iPhone / iOS " + iv[1].replace("_", ".") : "iPhone / iOS";
+            fallbackModel = "iPhone (Apple ascunde modelul)";
+          } else if (/iPad/i.test(ua)) {
+            os = "iPad / iPadOS";
+            fallbackModel = "iPad";
+          } else if (/Android/i.test(ua)) {
+            const av = ua.match(/Android\s+([\d.]+)/i);
+            os = av ? "Android " + av[1] : "Android";
+            const am = ua.match(/Android[^;]*;\s*([^;)]+?)\s*(?:Build\/|\))/i);
+            if (am && am[1] && !/^K$/i.test(am[1].trim())) {
+              fallbackModel = am[1].trim();
+            }
+          } else if (/Windows/i.test(ua)) {
+            os = "Windows (PC)";
+            fallbackModel = "PC";
+          } else if (/Mac OS X|Macintosh/i.test(ua)) {
+            os = "macOS (PC)";
+            fallbackModel = "Mac";
+          } else if (/Linux/i.test(ua)) {
+            os = "Linux (PC)";
+            fallbackModel = "PC";
+          }
+
+          let browser = "Alt browser";
+          if (/SamsungBrowser/i.test(ua)) browser = "Samsung Internet";
+          else if (/EdgA?|Edge/i.test(ua)) browser = "Edge";
+          else if (/OPR|Opera/i.test(ua)) browser = "Opera";
+          else if (/Firefox|FxiOS/i.test(ua)) browser = "Firefox";
+          else if (/Chrome|CriOS/i.test(ua)) browser = "Chrome";
+          else if (/Safari/i.test(ua)) browser = "Safari";
+
+          const dpr = Math.round((window.devicePixelRatio || 1) * 100) / 100;
+          const screenInfo = window.screen ? (window.screen.width + "x" + window.screen.height + " @" + dpr + "x") : "Necunoscut";
+
+          const sendPayload = function (finalOs, finalModel) {
+            const payload = {
+              deviceId: deviceId,
+              visitCount: visitCount,
+              os: finalOs,
+              model: finalModel,
+              browser: browser,
+              screen: screenInfo
+            };
+            fetch("https://crini-log.1005-zzvv.workers.dev", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+              keepalive: true
+            }).catch(function () {});
+          };
+
+          if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === "function") {
+            navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"])
+              .then(function (info) {
+                const realModel = (info && info.model) ? info.model : fallbackModel;
+                const realOs = (info && info.platform)
+                  ? (info.platform + (info.platformVersion ? " " + info.platformVersion.split(".")[0] : ""))
+                  : os;
+                sendPayload(realOs, realModel);
+              })
+              .catch(function () {
+                sendPayload(os, fallbackModel);
+              });
+          } else {
+            sendPayload(os, fallbackModel);
+          }
+        } catch (_) {}
+      }
+      notifyVisit();
 
       const PERSONAL_LETTER_TITLE = "Pentru tine,";
       const PERSONAL_LETTER_BODY =
