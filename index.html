@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Am scris asta pentru tine — zuzu</title>
+  <meta name="theme-color" content="#140c0a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/book.css" />
+</head>
+<body class="edition-burgundy">
+
+  <!-- Ambient subtle dark backdrop & gentle floating specks -->
+  <div class="desk-environment" aria-hidden="true">
+    <div class="desk-vignette"></div>
+    <canvas id="ambient-dust-canvas"></canvas>
+  </div>
+
+  <!-- Main 3D Book Stage -->
+  <main class="book-stage" id="book-stage">
+    <div class="book-scene" id="book-scene">
+      <!-- Contact shadow beneath the physical book -->
+      <div class="book-desk-shadow" id="book-desk-shadow" aria-hidden="true"></div>
+
+      <!-- Unified 3D Book Assembly (closed -> opening -> open -> flipping -> closing) -->
+      <div class="book-assembly state-closed" id="book-assembly">
+
+        <!-- Hardcover outer boards (visible beneath open pages) -->
+        <div class="hardcover-shell" aria-hidden="true">
+          <div class="board board-left"></div>
+          <div class="board-spine-bridge"></div>
+          <div class="board board-right"></div>
+        </div>
+
+        <!-- Dynamic 3D stacked paper edges on left & right -->
+        <div class="page-stack-block stack-left" id="stack-left" aria-hidden="true"></div>
+        <div class="page-stack-block stack-right" id="stack-right" aria-hidden="true"></div>
+
+        <!-- Closed book visible right-edge paper block & peeking silk ribbon -->
+        <div class="closed-fore-edge" aria-hidden="true"></div>
+        <div class="closed-ribbon-tail" aria-hidden="true"></div>
+
+        <!-- Static Left Open Page -->
+        <div class="book-leaf-static left-static" id="left-base-page">
+          <div class="paper-surface page-left-shading">
+            <div class="paper-grain"></div>
+            <div class="page-content-host" id="left-page-host"></div>
+          </div>
+          <!-- Dynamic shadow cast by flipping page onto left page -->
+          <div class="cast-shadow cast-shadow-left" id="cast-shadow-left"></div>
+          <!-- Interactive left corner curl preview -->
+          <div class="corner-curl-zone corner-left" id="corner-left" title="Pagina anterioară">
+            <div class="corner-peel"></div>
+          </div>
+        </div>
+
+        <!-- Static Right Open Page -->
+        <div class="book-leaf-static right-static" id="right-base-page">
+          <div class="paper-surface page-right-shading">
+            <div class="paper-grain"></div>
+            <div class="page-content-host" id="right-page-host"></div>
+          </div>
+          <!-- Dynamic shadow cast by flipping page onto right page -->
+          <div class="cast-shadow cast-shadow-right" id="cast-shadow-right"></div>
+          <!-- Interactive right corner curl preview -->
+          <div class="corner-curl-zone corner-right" id="corner-right" title="Pagina următoare">
+            <div class="corner-peel"></div>
+          </div>
+        </div>
+
+        <!-- Center spine crease & stitched binding shadow -->
+        <div class="open-spine-gutter" aria-hidden="true"></div>
+
+        <!-- Physical Silk Ribbon Bookmark -->
+        <button class="silk-ribbon" id="silk-ribbon" title="Semn de carte — apasă pentru a marca pagina" aria-label="Semn de carte">
+          <span class="ribbon-sheen"></span>
+          <span class="ribbon-gold-thread"></span>
+        </button>
+
+        <!-- Active 3D Flipping Paper Leaf (both front and back faces!) -->
+        <div class="flip-leaf" id="flip-leaf" aria-hidden="true">
+          <div class="flip-face flip-front">
+            <div class="paper-surface page-right-shading">
+              <div class="paper-grain"></div>
+              <div class="page-content-host" id="flip-front-host"></div>
+            </div>
+            <div class="flip-lighting" id="flip-front-light"></div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="paper-surface page-left-shading">
+              <div class="paper-grain"></div>
+              <div class="page-content-host" id="flip-back-host"></div>
+            </div>
+            <div class="flip-lighting" id="flip-back-light"></div>
+          </div>
+        </div>
+
+        <!-- Real 3D Front Hardcover Leaf (swings 0deg -> -180deg) -->
+        <div class="front-cover-leaf" id="front-cover-leaf" role="button" tabindex="0" aria-label="Deschide cartea">
+          <!-- OUTER LEATHER COVER -->
+          <div class="cover-face cover-outer" id="cover-outer">
+            <div class="leather-grain"></div>
+            <div class="cover-foil-sheen" id="cover-foil-sheen"></div>
+
+            <!-- Raised Spine Hinge & Binding Bands -->
+            <div class="cover-spine-hinge" aria-hidden="true">
+              <span class="spine-rib"></span>
+              <span class="spine-rib"></span>
+              <span class="spine-rib"></span>
+              <span class="spine-rib"></span>
+              <span class="spine-rib"></span>
+            </div>
+
+            <!-- Stitched & Embossed Double Gold Frame -->
+            <div class="cover-emboss-frame" aria-hidden="true"></div>
+
+            <!-- Burnished Brass Corner Ornaments -->
+            <svg class="brass-corner corner-tr" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M62 2 L16 2 C24 8 28 12 36 12 C28 16 22 22 20 28 C28 24 38 22 46 28 C42 36 42 46 48 52 C48 40 54 34 62 48 Z" fill="url(#brassGrad)" stroke="#6d4c17" stroke-width="1"/>
+              <path d="M58 6 L28 6 M58 6 L58 36" stroke="#fff3c4" stroke-width="1.2" opacity="0.7" fill="none"/>
+              <circle cx="51" cy="13" r="2.6" fill="#fff2bf" stroke="#7a5315" stroke-width="0.9"/>
+              <defs>
+                <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7df99"/>
+                  <stop offset="40%" stop-color="#c9953c"/>
+                  <stop offset="75%" stop-color="#8b5e1a"/>
+                  <stop offset="100%" stop-color="#e7c672"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg class="brass-corner corner-br" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M62 62 L16 62 C24 56 28 52 36 52 C28 48 22 42 20 36 C28 40 38 42 46 36 C42 28 42 18 48 12 C48 24 54 30 62 16 Z" fill="url(#brassGrad2)" stroke="#6d4c17" stroke-width="1"/>
+              <path d="M58 58 L28 58 M58 58 L58 28" stroke="#fff3c4" stroke-width="1.2" opacity="0.7" fill="none"/>
+              <circle cx="51" cy="51" r="2.6" fill="#fff2bf" stroke="#7a5315" stroke-width="0.9"/>
+              <defs>
+                <linearGradient id="brassGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f7df99"/>
+                  <stop offset="40%" stop-color="#c9953c"/>
+                  <stop offset="75%" stop-color="#8b5e1a"/>
+                  <stop offset="100%" stop-color="#e7c672"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Embossed Gold Foil Cover Typography & Lily Crest -->
+            <div class="cover-content">
+              <div class="cover-top-crest">
+                <span class="foil-star">✦</span>
+                <!-- Delicate Botanical Lily Foil Emblem -->
+                <svg class="cover-lily-emblem" viewBox="0 0 120 76" aria-hidden="true">
+                  <g fill="none" stroke="url(#foilStroke)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M60 66 C60 46 60 32 60 12"/>
+                    <path d="M60 44 C46 36 36 22 38 10 C48 14 57 26 60 40"/>
+                    <path d="M60 44 C74 36 84 22 82 10 C72 14 63 26 60 40"/>
+                    <path d="M60 46 C44 46 28 38 20 26 C34 26 48 34 60 44"/>
+                    <path d="M60 46 C76 46 92 38 100 26 C86 26 72 34 60 44"/>
+                    <path d="M60 38 C53 26 53 16 60 6 C67 16 67 26 60 38"/>
+                    <!-- Delicate stamens -->
+                    <path d="M60 40 C55 30 51 24 48 20" stroke-width="0.95"/>
+                    <path d="M60 40 C65 30 69 24 72 20" stroke-width="0.95"/>
+                    <circle cx="47.5" cy="19.5" r="1.4" fill="#f3d893"/>
+                    <circle cx="72.5" cy="19.5" r="1.4" fill="#f3d893"/>
+                    <circle cx="60" cy="14" r="1.5" fill="#f3d893"/>
+                    <!-- Base flourish -->
+                    <path d="M36 62 Q48 56 60 62 Q72 56 84 62" stroke-width="1"/>
+                  </g>
+                  <defs>
+                    <linearGradient id="foilStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff4cc"/>
+                      <stop offset="45%" stop-color="#deb15b"/>
+                      <stop offset="100%" stop-color="#f6df9d"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="cover-title-block">
+                <h1 class="cover-title" id="cover-title"></h1>
+              </div>
+
+              <div class="cover-footer-block">
+                <span class="cover-author" id="cover-author"></span>
+                <span class="cover-bookmark-pill" id="cover-bookmark-pill"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- INSIDE FRONT COVER (Marbled Endpaper) -->
+          <div class="cover-face cover-inner">
+            <div class="endpaper-marble"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Chapters Index Drawer (styled like a parchment bookmark index card) -->
+    <aside class="chapters-drawer" id="chapters-drawer" aria-label="Cuprins capitole">
+      <div class="drawer-header">
+        <span class="drawer-title">Cuprins</span>
+        <button class="drawer-close" id="drawer-close" aria-label="Închide cuprinsul">✕</button>
+      </div>
+      <div class="drawer-list" id="chapters-list"></div>
+    </aside>
+
+    <!-- Bottom Controls Bar -->
+    <nav class="book-controls" id="book-controls" aria-label="Navigare carte">
+      <button class="ctrl-btn" id="btn-cover" title="Înapoi la copertă">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Copertă</span>
+      </button>
+
+      <button class="ctrl-btn" id="btn-prev" title="Pagina anterioară (Săgeată stânga)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Înapoi</span>
+      </button>
+
+      <button class="ctrl-btn" id="btn-chapters" title="Lista capitolelor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Capitole</span>
+      </button>
+
+      <span class="page-counter" id="page-counter">Copertă</span>
+
+      <button class="ctrl-btn" id="btn-next" title="Pagina următoare (Săgeată dreapta)">
+        <span>Înainte</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Hidden measurement box for exact real-book auto-pagination -->
+  <div class="pagination-measurer" id="pagination-measurer" aria-hidden="true"></div>
+
+  <script src="js/book-data.js"></script>
+  <script src="js/book-audio.js"></script>
+  <script src="js/book-engine.js"></script>
+</body>
+</html>
