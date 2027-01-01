@@ -1127,9 +1127,9 @@
       // Remember current chapter so resizing keeps reader in same chapter
       const { left, right } = getSpreadPages(currentSpread);
       const activeChapter =
-        (left && typeof left.chapterIdx === "number" && left.chapterIdx) ??
-        (right && typeof right.chapterIdx === "number" && right.chapterIdx) ??
-        null;
+        (left && typeof left.chapterIdx === "number")
+          ? left.chapterIdx
+          : (right && typeof right.chapterIdx === "number" ? right.chapterIdx : null);
 
       paginateBook();
 

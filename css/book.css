@@ -62,7 +62,10 @@ body {
    ============================================================ */
 .desk-environment {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 0;
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 48%, #1a1113 0%, #100a0c 58%, #070405 100%);
@@ -70,13 +73,19 @@ body {
 
 .desk-vignette {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: radial-gradient(circle at 50% 48%, transparent 48%, rgba(3, 2, 2, 0.78) 100%);
 }
 
 #ambient-dust-canvas {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -89,6 +98,8 @@ body {
   position: relative;
   z-index: 10;
   width: 100%;
+  height: 100%;
+  height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -162,7 +173,10 @@ body {
    ============================================================ */
 .hardcover-shell {
   position: absolute;
-  inset: -11px -14px -12px -14px;
+  top: -11px;
+  right: -14px;
+  bottom: -12px;
+  left: -14px;
   transform-style: preserve-3d;
   transform: translateZ(-10px);
   pointer-events: none;
@@ -379,7 +393,10 @@ body {
 /* Organic Cotton Paper Fiber Grain (offline inline SVG fractal noise) */
 .paper-grain {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 4;
   opacity: 0.34;
@@ -391,7 +408,10 @@ body {
 .paper-surface::after {
   content: "";
   position: absolute;
-  inset: 14px 16px;
+  top: 14px;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
   border: 1px solid rgba(145, 114, 76, 0.15);
   pointer-events: none;
   z-index: 3;
@@ -428,7 +448,10 @@ body {
 /* Cast shadow overlays during 3D page flip */
 .cast-shadow {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 9;
   opacity: 0;
@@ -549,7 +572,10 @@ body {
 
 .ribbon-sheen {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: linear-gradient(120deg, rgba(255, 255, 255, 0.28) 0%, transparent 45%, rgba(0, 0, 0, 0.22) 100%);
   pointer-events: none;
 }
@@ -593,7 +619,10 @@ body {
 
 .flip-face {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
@@ -613,7 +642,10 @@ body {
 /* Dynamic curved light sheen moving across the flipping sheet */
 .flip-lighting {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 8;
   opacity: 0;
@@ -655,7 +687,10 @@ body {
 
 .cover-face {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 6px 18px 18px 6px;
@@ -684,7 +719,10 @@ body {
 /* Pebbled Leather Texture (inline SVG turbulence) */
 .leather-grain {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   opacity: 0.42;
   mix-blend-mode: overlay;
@@ -694,7 +732,10 @@ body {
 /* Dynamic Specular Light Sheen following pointer */
 .cover-foil-sheen {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   background: radial-gradient(
     420px circle at var(--gx, 32%) var(--gy, 26%),
@@ -740,7 +781,10 @@ body {
 /* Stitched & Debossed Double Gold Border Frame */
 .cover-emboss-frame {
   position: absolute;
-  inset: 16px 16px 16px 38px;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  left: 38px;
   border: 1.5px solid rgba(235, 194, 114, 0.55);
   border-radius: 4px 12px 12px 4px;
   box-shadow:
@@ -914,7 +958,10 @@ body {
 /* Marbled Antique Endpaper Pattern */
 .endpaper-marble {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background:
     radial-gradient(ellipse 90% 45% at 25% 28%, var(--endpaper-b) 0%, transparent 65%),
     radial-gradient(ellipse 75% 55% at 76% 70%, var(--endpaper-b) 0%, transparent 62%),
@@ -1128,7 +1175,10 @@ body {
 /* Special Page Types: Endpaper, Title Flyleaf, Closing Page */
 .page-special-endpaper {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1450,7 +1500,10 @@ body {
   }
 
   .cover-emboss-frame {
-    inset: 12px 12px 12px 30px;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: 30px;
   }
 
   .cover-spine-hinge {
