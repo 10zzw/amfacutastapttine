@@ -100,6 +100,18 @@ Chiar vreau sa inteleg ce se intampla, sa stiu unde sa ma opresc, sa stiu cat sa
       body: `Mai am ceva de spus, dar nu acum, poate mai tarziu, cand o sa am ocazia, daca o voi avea.
 Also, am mai ascuns anumite lucruri prin toata chestia asta de am facut-o pentru tine. N-o sa ti spun unde, ce si cum. E la alegerea ta daca o sa vrei sa le cauti sau nu.
 Ai grija de tine, deea.`
+    },
+    {
+      title: "The end",
+      body: `There's the end, nu ma gandeam ca vom ajunge aici, in punctul asta, cred ca a fost o lectie, ceva din care a trebuit sa invat, sa invatam. Inainte sa te cunosc, mi am spus ca o sa incetez sa fac anumite lucruri, sa mai vorbesc cu persoane pe care le cunosc intr un anumit loc, dar am uitat complet de asta, am uitat ce mi am propus. Ma intreb, cand o sa invat? Cand o sa tin cont de aceste mici lucruri? Poate candva o sa invat, o sa invat sa tin cont de ele. Cat despre tine, nu stiu ce sa zic sau sa cred, din pacate. Te vedeam undeva sus, te apreciam, imi placea de tine si toate cele, dar mi ai aratat lucruri de la care nu m as fi asteptat sa le faci. Si da, am avut asteptari, am considerat ca e bine, chiar mi ai inspirat incredere si vazusem ceva in tine, turns out that was just in my head. Cum te vad acum? Nu stiu, un lucru e sigur, acela ca nu te mai vad ca inainte, nu mai esti exemplul pe care mi l dadeam mie cand venea vorba de o actiune, de cand trebuie sa fiu tare, dar ai fost candva.
+
+De ce mi am pus, dupa atata timp, "nu am de ce sa te tin" in notite? Nu voiam sa ti spun atunci, speram ca o sa ti dai seama ca a durut ce ai spus, atunci pe moment nu asa tare, dar cu zilele chiar a inceput sa doara, si mereu vedeam pe tiktok "Account not found", pentru ca nu am sters chat ul. Speram ca o sa spui ceva, ca o sa spui un "scuze", pentru ca m am simtit, nu stiu, "inutil" in a way, nu stiu sa ti explic, dar nu a fost cazul sa spui acel scuze. Sa nu o faci, acum e prea tarziu.
+
+Vezi ti de tine, de viata ta si de cei apropiati tie. Legat de mine? Nu stiu, am fost o persoana care nu voia sa plece din viata ta, voia sa ramana pana cand i se oprea inima, ma poti considera un om rau, oribil, bun sau cum vrei tu. Am sa pastrez eu tot ce am facut din data de 23 decembrie pana in prezent, ca amintire. Aiurea ca am ajuns aici, aiurea ca am ales drumurile astea, cine ar fi crezut? Inca ma gandesc la momentele pe care le am avut si tot nu pot gasi un motiv pentru care am ajuns aici, sa ne dam block... Poate e mai bine asa, e mai bine asa pentru tine. Cum am spus, tot ce mi ai zis tu, de la lucruri mici pana la lucruri mari si grele, vor ramane aici, intre noi doi.
+
+Pacat ca nu am apucat sa te cunosc, imi doream asta, imi doream sa stiu multe lucruri despre tine, voiam sa te explorez, suna ciudat, dar voiam asta, chiar daca undeva, pe undeva, mai erau si lucruri stricate si puteam sa ma lovesc, imi luasem riscul ala, stiam ce o sa se intample, dar nu stiam unde ma voi aventura. Te am considerat un om minunat, si inca o fac, poate nu la fel cum o faceam, dar inca cred ca acolo, in sufletul tau, se afla ceva, ceva ce nimeni nu a vazut. De data asta n o sa mai sterg site ul, o sa l las, nu prea ma deranjeaza cu nimic, nu trebuie sa am grija de el, ruleaza 24/7. Eventual, daca mai e cazul, o sa mai las cate un text, cand simt nevoia.
+
+Ai grija de tine, din nou.`
     }
   ]
 };
