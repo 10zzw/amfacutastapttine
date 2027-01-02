@@ -219,19 +219,21 @@
     #btn-close-book {
       position: fixed;
       top: max(16px, env(safe-area-inset-top));
-      left: max(16px, env(safe-area-inset-left));
+      right: max(16px, env(safe-area-inset-right));
       z-index: 45;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
       border-radius: 999px;
       background: rgba(34, 15, 20, 0.72);
       border: 1px solid rgba(235, 198, 138, 0.34);
       color: #f8ebd6;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 0.98rem;
-      letter-spacing: 0.4px;
+      font-size: 1.05rem;
+      line-height: 1;
       cursor: pointer;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -257,9 +259,9 @@
   <div id="error-banner">Verifică conexiunea la internet pentru motorul 3D.</div>
 
   <!-- Fullscreen Overlay Hosting Our 3D Heirloom Book (carte.html) -->
-  <div id="book-overlay" aria-hidden="true">
-    <button id="btn-close-book" type="button">← Înapoi în cameră</button>
-    <iframe id="book-frame" title="Cartea noastră 3D"></iframe>
+  <div id="book-overlay" class="open" aria-hidden="false">
+    <button id="btn-close-book" type="button" title="Mergi în cameră" aria-label="Mergi în cameră">✕</button>
+    <iframe id="book-frame" src="carte.html?v=5" title="Cartea noastră 3D"></iframe>
   </div>
 
   <!-- Three.js r147 classic UMD (works directly via file:// & https://) -->
@@ -276,6 +278,7 @@
       const bookOverlay = document.getElementById("book-overlay");
       const bookFrame = document.getElementById("book-frame");
       const btnCloseBook = document.getElementById("btn-close-book");
+      stageEl.style.visibility = "hidden";
       const isMobile =
         window.innerWidth <= 768 ||
         Math.min(window.innerWidth, window.innerHeight) <= 540 ||
@@ -5105,10 +5108,10 @@
       let skyMoodCurrent = 0;
       let chairSpinVel = 0;
       let hoveredId = null;
-      let bookZoomActive = false;
+      let bookZoomActive = true;
       let focusBoardActive = false;
       let bookOpenTimer = null;
-      let bookLoaded = false;
+      let bookLoaded = true;
 
       const puffs = [];
       function spawnPuff(x, y, z, count = 5, col = "#efe4d8") {
@@ -5185,7 +5188,7 @@
         cam.targetDist = 1.55;
 
         if (!bookLoaded) {
-          bookFrame.src = "carte.html?v=4";
+          bookFrame.src = "carte.html?v=5";
           bookLoaded = true;
         }
 

@@ -544,10 +544,10 @@ body {
    ============================================================ */
 .silk-ribbon {
   position: absolute;
-  top: -12px;
-  left: calc(50% + 12px);
-  width: 24px;
-  height: 92px;
+  top: -18px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 38px;
   border: none;
   padding: 0;
   cursor: pointer;
@@ -562,12 +562,12 @@ body {
 }
 
 .silk-ribbon:hover {
-  height: 112px;
+  height: 46px;
   filter: brightness(1.12);
 }
 
 .silk-ribbon.bookmarked {
-  height: 132px;
+  height: 50px;
 }
 
 .ribbon-sheen {
@@ -1678,7 +1678,7 @@ body {
 
   .right-static .page-content-host,
   .flip-front .page-content-host {
-    padding: 22px 24px 18px 28px;
+    padding: 30px 24px 18px 28px;
   }
 
   .flip-leaf {
@@ -1702,8 +1702,15 @@ body {
   }
 
   .silk-ribbon {
-    left: 26px;
-    height: 76px;
+    top: -14px;
+    left: auto;
+    right: 16px;
+    width: 18px;
+    height: 30px;
+  }
+
+  .silk-ribbon:hover {
+    height: 34px;
   }
 
   .closed-ribbon-tail {
@@ -1711,7 +1718,7 @@ body {
   }
 
   .silk-ribbon.bookmarked {
-    height: 104px;
+    height: 36px;
   }
 
   .page-prose {

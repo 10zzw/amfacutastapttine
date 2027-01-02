@@ -145,7 +145,7 @@
     // Use un-transformed layout dimensions so 3D cover tilt never skews pagination metrics
     const pageW = Math.max(240, rightBasePage.offsetWidth || (isMobile ? 340 : 480));
     const pageH = Math.max(360, rightBasePage.offsetHeight || 580);
-    const padTop = isMobile ? 22 : 26;
+    const padTop = isMobile ? 30 : 26;
     const padBottom = isMobile ? 18 : 24;
     const padLeft = isMobile ? 28 : 44;
     const padRight = isMobile ? 24 : 34;
